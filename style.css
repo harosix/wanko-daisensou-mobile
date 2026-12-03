@@ -1,0 +1,3170 @@
+@charset "UTF-8";
+
+/* ========================================
+   共通設定
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Yu Gothic", sans-serif;
+    color: #26364b;
+    background: #edf3fa;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 画面の表示・非表示 */
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   起動画面
+======================================== */
+.boot-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #080808;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    /* フェードアウト演出 */
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+
+/* ｊｓで操作するクラス */
+.boot-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 非表示時 */
+.boot-screen[hidden] {
+    display: none;
+}
+
+/* ロゴ・テキスト全体 */
+.boot-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 肉球ロゴ */
+.boot-logo {
+    font-size: 80px;
+    filter: grayscale(1) brightness(0) invert(1);
+    margin-bottom: 20px;
+}
+
+/* 制作名 */
+.boot-content h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+/* サブタイトル */
+.boot-subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #888;
+    margin-top: 15px;
+}
+
+/* クリック誘導 */
+.boot-click {
+    font-size: 18px;
+    letter-spacing: 5px;
+    margin-top: 70px;
+    animation: bootBlink 2s ease-in-out infinite;
+}
+
+/* 日本語案内 */
+.boot-guide {
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* 点滅アニメーション */
+@keyframes bootBlink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ========================================
+   タイトル・ステージ選択 共通
+======================================== */
+
+.menu-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(160deg, #dff5ff, #fff3d6);
+}
+
+#titleScreen {
+    background-image: url("images/backgrounds/title.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.menu-card {
+    width: min(100%, 650px);
+    padding: 48px 32px;
+    border-radius: 24px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.menu-subtitle {
+    color: #ff9857;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.menu-card h1 {
+    margin: 12px 0 20px;
+    font-size: clamp(28px, 5vw, 44px);
+    color: #374151;
+}
+
+.menu-card h2 {
+    margin-bottom: 16px;
+    font-size: 30px;
+    color: #374151;
+}
+
+.menu-description {
+    margin-bottom: 32px;
+    color: #6b7280;
+}
+
+.menu-btn {
+    padding: 16px 36px;
+    border: none;
+    border-radius: 12px;
+    background: #ffad55;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.menu-btn:hover {
+    background: #ff9233;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    margin-top: 30px;
+    background: #9ca3af;
+}
+
+.secondary-btn:hover {
+    background: #6b7280;
+}
+
+
+/* ========================================
+   タイトル・ステージ選択 画面高さ調整
+======================================== */
+
+#titleScreen,
+#stageScreen {
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(8px, 2vh, 24px);
+    overflow: hidden;
+}
+
+#titleScreen .menu-card,
+#stageScreen .menu-card {
+    max-height: 100%;
+    padding: clamp(16px, 4vh, 48px) 24px;
+    overflow-y: auto;
+}
+
+/* ========================================
+   ステージ選択画面
+======================================== */
+#stageScreen {
+    background-image: url("images/backgrounds/stageSelect.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#stageScreen .menu-card {
+    width: min(100%, 850px);
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+#stageScreen .stage-navigation {
+    width: 100%;
+}
+
+/* ステージ一覧とページ切り替え */
+.stage-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stage-grid {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* ページ切り替え矢印 */
+.stage-arrow {
+    flex-shrink: 0;
+    width: 42px;
+    height: 60px;
+    border: 2px solid #ffd49a;
+    border-radius: 12px;
+    background: #fff0d4;
+    color: #ff9857;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.stage-arrow:hover:not(:disabled) {
+    background: #ffe0b2;
+    transform: scale(1.05);
+}
+
+.stage-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ステージボタン */
+.stage-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: clamp(100px, 20vh, 190px);
+    padding: 14px;
+    border: 2px solid #ffd49a;
+    border-radius: 16px;
+    background: #fff8e9;
+    color: #374151;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.stage-btn:hover:not(:disabled) {
+    border-color: #ff9857;
+    background: #fff0d4;
+}
+
+.stage-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.stage-number {
+    font-size: 32px;
+    color: #ff9857;
+}
+
+.stage-btn small {
+    color: #6b7280;
+}
+
+/* 現在のページ */
+.stage-page-info {
+    margin: 18px 0 0;
+    color: #718298;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ホームに戻るボタン */
+#stageScreen .secondary-btn {
+    margin-top: clamp(10px, 3vh, 30px);
+}
+
+/* ステージ選択：タイトルとオート設定ボタン */
+.stage-title-header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* タイトル */
+.stage-title-header h2 {
+    margin: 0;
+}
+
+/* オート設定ボタン */
+.auto-setting-btn {
+    position: absolute;
+    right: 0;
+
+    padding: 10px 16px;
+    border: 2px solid #ffcc85;
+    border-radius: 12px;
+
+    background: #fff5e6;
+    color: #e58a43;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* マウスを乗せたとき */
+.auto-setting-btn:hover {
+    background: #ffe5bf;
+    transform: translateY(-2px);
+}
+
+/* 押したとき */
+.auto-setting-btn:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   オート出撃設定ポップアップ
+======================================== */
+
+/* 背景オーバーレイ */
+.auto-setting-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(20, 30, 50, 0.5);
+}
+
+/* hidden属性による非表示 */
+.auto-setting-overlay[hidden] {
+    display: none;
+}
+
+/* ポップアップ本体 */
+.auto-setting-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90dvh;
+    overflow-y: auto;
+
+    padding: 28px;
+    border-radius: 22px;
+    background: #fff;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* タイトル部分 */
+.auto-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.auto-modal-header h2 {
+    margin: 0;
+    color: #34445a;
+    font-size: 24px;
+}
+
+/* 閉じるボタン */
+.auto-modal-close {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f1f3f6;
+    color: #64748b;
+
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.auto-modal-close:hover {
+    background: #e2e8f0;
+}
+
+/* 説明文 */
+.auto-modal-description {
+    margin: 18px 0 24px;
+    color: #718096;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* キャラクター選択欄 */
+.auto-character-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* キャラクター選択ボタン */
+.auto-character-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 115px;
+    padding: 12px 6px;
+
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+
+    background: #f8fafc;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* キャラクター画像 */
+.auto-character-card img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* キャラクター名 */
+.auto-character-card span {
+    max-width: 100%;
+    color: #475569;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ホバー */
+.auto-character-card:hover:not(:disabled) {
+    border-color: #ffbd75;
+    background: #fff7ed;
+}
+
+/* 選択中 */
+.auto-character-card.is-selected {
+    border-color: #ff9b45;
+    background: #fff0d9;
+    box-shadow: 0 0 0 2px rgba(255, 155, 69, 0.15);
+}
+
+/* 空き枠 */
+.auto-character-card:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* メッセージ */
+.auto-setting-message {
+    min-height: 22px;
+    margin: 18px 0;
+    color: #e58a43;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* 下部ボタン */
+.auto-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.auto-modal-actions button {
+    min-width: 140px;
+    padding: 12px 20px;
+
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* 登録解除 */
+.auto-clear-btn {
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    color: #64748b;
+}
+
+.auto-clear-btn:hover {
+    background: #f1f5f9;
+}
+
+/* 登録ボタン */
+.auto-save-btn {
+    border: 2px solid #ffb66a;
+    background: #ffb66a;
+    color: #fff;
+}
+
+.auto-save-btn:hover {
+    background: #f59a40;
+}
+
+/* 画面が狭い場合 */
+@media (max-width: 600px) {
+    .auto-setting-modal {
+        padding: 18px;
+    }
+
+    .auto-modal-header h2 {
+        font-size: 19px;
+    }
+
+    .auto-character-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .auto-modal-actions button {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+/* ========================================
+   タイトル・ステージ選択 レスポンシブ
+======================================== */
+
+@media (max-width: 600px) {
+
+    .menu-card {
+        padding: 32px 18px;
+    }
+
+    .stage-navigation {
+        gap: 6px;
+    }
+
+    .stage-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .stage-arrow {
+        width: 30px;
+        height: 50px;
+        padding: 0;
+        font-size: 16px;
+    }
+
+    .stage-btn {
+        min-height: 100px;
+        padding: 8px 3px;
+        gap: 6px;
+    }
+
+    .stage-number {
+        font-size: 24px;
+    }
+
+    .stage-btn small {
+        font-size: 10px;
+    }
+}
+
+
+/* ========================================
+   ホーム画面
+======================================== */
+
+.home-screen {
+    min-height: 100vh;
+    padding: 30px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #fff9dc 0, transparent 35%),
+        linear-gradient(160deg, #d7f2ff, #eaf8ff 55%, #fff2d9);
+    font-family: inherit;
+}
+
+.home-container {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 4px solid #fff;
+    border-radius: 28px;
+    background: rgba(255, 253, 248, 0.85);
+    box-shadow: 0 18px 50px rgba(64, 115, 147, 0.18);
+}
+
+#homeScreen {
+    background-image: url("images/backgrounds/home.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ========================================
+   ホーム画面：ヘッダー
+======================================== */
+
+.home-header {
+    padding: 24px 32px 38px;
+    background: rgba(114, 197, 238, 0.70);
+    color: #fff;
+}
+
+.home-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-logo,
+.home-coin {
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.home-logo {
+    color: #4686a8;
+}
+
+.home-coin {
+    color: #a77728;
+    background: #fff4d3;
+}
+
+.home-hero {
+    padding: 28px 0 0;
+    text-align: center;
+}
+
+.home-hero-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 76px;
+    filter: drop-shadow(0 7px 3px rgba(0, 0, 0, 0.08));
+}
+
+.home-hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    text-shadow: 2px 3px 0 rgba(52, 131, 171, 0.25);
+}
+
+.home-hero p {
+    font-weight: 700;
+}
+
+.home-ticket {
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #fff4d3;
+    color: #a77728;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.home-currency {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ========================================
+   ホーム画面：メインメニュー
+======================================== */
+
+.home-main {
+    padding: 34px;
+}
+
+.home-heading {
+    margin-bottom: 24px;
+    color: #44566b;
+    font-size: 22px;
+    text-align: center;
+}
+
+.home-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.home-menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 185px;
+    padding: 24px 12px;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-menu-btn:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 11px 0 rgba(0, 0, 0, 0.06);
+}
+
+.home-menu-btn:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+.home-menu-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.home-menu-icon {
+    font-size: 54px;
+}
+
+.home-menu-btn strong {
+    color: #374151;
+    font-size: 22px;
+}
+
+.home-menu-btn small {
+    color: #66758a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   ホーム画面：メニューごとの色
+======================================== */
+
+.stage-menu {
+    background: #fff0c9;
+}
+
+.party-menu {
+    background: #e9e5ff;
+}
+
+.training-menu {
+    background: #ddf5e3;
+}
+
+.gacha-menu {
+    background: #ffe2e9;
+}
+
+/* ========================================
+   ホーム画面：お知らせ・戻るボタン
+======================================== */
+
+.home-back-btn {
+    display: block;
+    margin: 28px auto 0;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #e9edf2;
+    color: #566477;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.home-back-btn:hover {
+    background: #dce4ec;
+}
+
+/* セーブデータ削除ボタン */
+.delete-save-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #e57373;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.delete-save-btn:hover {
+    background: #d95353;
+}
+
+/* ========================================
+   ホーム画面：フッター
+======================================== */
+
+.home-footer {
+    padding: 20px;
+    background: rgba(245, 248, 251, 0.85);
+    color: #9ca3af;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   ホーム画面：レスポンシブ
+======================================== */
+
+@media (max-width: 600px) {
+
+    .home-screen {
+        padding: 12px;
+    }
+
+    .home-header {
+        padding: 20px 16px 30px;
+    }
+
+    .home-main {
+        padding: 24px 16px;
+    }
+
+    .home-menu {
+        gap: 12px;
+    }
+
+    .home-menu-btn {
+        min-height: 150px;
+        padding: 16px 8px;
+    }
+
+    .home-menu-icon {
+        font-size: 42px;
+    }
+
+    .home-menu-btn strong {
+        font-size: 16px;
+    }
+
+}
+
+/* ========================================
+   キャラクター編成画面
+======================================== */
+.party-screen {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-image: url("images/backgrounds/hensei.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* .party-screen {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #dff4ff, #fff5d9);
+    font-family: inherit;
+} */
+
+.party-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   編成画面：ヘッダー
+======================================== */
+.party-header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 5px;
+    border-radius: 18px;
+
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.party-subtitle {
+    margin-bottom: 8px;
+    color: #455468;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.party-header h1 {
+    margin-bottom: 10px;
+    color: #243447;
+    font-size: 32px;
+}
+
+.party-header>p:last-child {
+    color: #667788;
+    font-size: 14px;
+}
+
+/* ========================================
+   編成画面：メイン・セクション
+======================================== */
+.party-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* .party-section {
+    padding: 24px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(50, 70, 90, 0.08);
+} */
+
+.party-section {
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.90);
+    box-shadow: 0 6px 20px rgba(50, 70, 90, 0.08);
+}
+
+.party-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.party-section-header h2 {
+    margin: 0;
+    color: #243447;
+    font-size: 20px;
+}
+
+.party-count,
+.party-owned-count {
+    color: #455468;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ========================================
+   編成画面：編成枠
+======================================== */
+.party-slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.party-slot {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 125px;
+
+    border: 2px dashed #b8d2e3;
+    border-radius: 14px;
+    background: #f3faff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.party-slot:hover {
+    border-color: #58a6d6;
+    background: #e8f6ff;
+    transform: translateY(-2px);
+}
+
+.party-slot-empty {
+    color: #91b4cc;
+    font-size: 36px;
+    line-height: 1;
+}
+
+.party-slot small {
+    color: #7895a8;
+    font-size: 12px;
+}
+
+/* JSで編成済みの枠に付与するクラス */
+.party-slot.is-filled {
+    border: 2px solid #6bb6e4;
+    background: #eaf7ff;
+}
+
+/* 編成枠に表示するキャラクター画像 */
+.party-slot img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+/* 編成方法の説明 */
+.party-help {
+    margin-top: 18px;
+    color: #455468;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ========================================
+   編成画面：所持キャラクター一覧
+======================================== */
+.owned-character-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+/* JSで生成するキャラクターカード */
+.owned-character-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 14px;
+
+    background: #f8fbff;
+    border: 2px solid #e1ecf4;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.owned-character-card:hover {
+    border-color: #72b9e7;
+    background: #eef8ff;
+    transform: translateY(-2px);
+}
+
+/* 編成中のキャラクター */
+.owned-character-card.is-selected {
+    border-color: #5ba6d8;
+    background: #e2f4ff;
+}
+
+/* キャラクター画像 */
+.owned-character-image {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* キャラクター名・レベル */
+.owned-character-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.owned-character-name {
+    color: #26364b;
+    font-size: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.owned-character-level {
+    color: #455468;
+    font-size: 13px;
+}
+
+/* ========================================
+   編成画面：メッセージ・操作ボタン
+======================================== */
+.party-message {
+    min-height: 24px;
+    margin: 10px 0 0;
+    padding: 6px 12px;
+    color: #9a4b16;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.party-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.party-save-btn,
+.party-back-btn {
+    min-width: 180px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 編成を保存 */
+.party-save-btn {
+    background: #ebf6ff;
+    color: #49331a;
+}
+
+.party-save-btn:hover {
+    background: #ffa726;
+}
+
+/* ホームに戻る */
+.party-back-btn {
+    background: #fff;
+    color: #4d718a;
+    border: 2px solid #cbdce8;
+}
+
+.party-back-btn:hover {
+    background: #edf6fc;
+}
+
+/* ========================================
+   編成画面：レスポンシブ（750px以下）
+======================================== */
+
+@media (max-width: 750px) {
+
+    .party-screen {
+        padding: 24px 12px;
+    }
+
+    .party-header h1 {
+        font-size: 25px;
+    }
+
+    .party-section {
+        padding: 16px;
+    }
+
+    .party-slots {
+        gap: 6px;
+    }
+
+    .party-slot {
+        min-height: 90px;
+        gap: 4px;
+    }
+
+    .party-slot-empty {
+        font-size: 26px;
+    }
+
+    .party-slot img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .owned-character-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .owned-character-card {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .owned-character-image {
+        width: 48px;
+        height: 48px;
+    }
+
+    .party-actions {
+        flex-direction: column;
+    }
+
+    .party-save-btn,
+    .party-back-btn {
+        width: 100%;
+    }
+}
+
+
+/* ========================================
+   編成画面：レスポンシブ（420px以下）
+======================================== */
+
+@media (max-width: 420px) {
+
+    .party-slot {
+        min-height: 72px;
+    }
+
+    .party-slot small {
+        font-size: 10px;
+    }
+
+    .owned-character-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   キャラクター育成画面
+======================================== */
+/* .training-screen {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #dff4ff, #fff5d9);
+} */
+.training-screen {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-image: url("images/backgrounds/ikusei.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.training-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   育成画面：ヘッダー
+======================================== */
+.training-header {
+    margin-bottom: 28px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.95);
+    padding: 5px;
+    border-radius: 18px;
+}
+
+.training-subtitle {
+    color: #64839b;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.training-header h1 {
+    margin: 10px 0;
+    color: #34495e;
+    font-size: 32px;
+}
+
+.training-header>p:last-child {
+    color: #667788;
+    font-size: 14px;
+}
+
+/* ========================================
+   育成画面：メイン
+======================================== */
+.training-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* 所持キャラクター見出し・所持コイン */
+.training-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.training-list-header h2 {
+    margin: 0;
+}
+
+/* 所持コイン */
+.training-coin-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: #fff4d3;
+    color: #a77728;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.training-coin-display strong {
+    font-size: 18px;
+}
+
+/* ========================================
+   育成画面：所持キャラクター一覧
+======================================== */
+
+.training-character-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    max-height: none;
+    overflow: visible;
+    padding: 4px;
+}
+
+/* JSで生成するキャラクターカード */
+.training-character-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 8px;
+    border: 2px solid #e1ecf4;
+    border-radius: 12px;
+    background: #f8fbff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.training-character-card:hover {
+    border-color: #72b9e7;
+    background: #eef8ff;
+    transform: translateY(-2px);
+}
+
+/* 選択中のキャラクター */
+.training-character-card.is-selected {
+    border-color: #5ba6d8;
+    background: #e2f4ff;
+}
+
+/* キャラクター画像 */
+.training-character-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+/* キャラクター名 */
+.training-character-card .training-card-name {
+    color: #34495e;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* キャラクターレベル */
+.training-character-card .training-card-level {
+    color: #718699;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   育成画面：メッセージ・戻るボタン
+======================================== */
+
+.training-message {
+    min-height: 20px;
+    margin: 0;
+    color: #e07a45;
+    font-size: 14px;
+    text-align: center;
+}
+
+.training-actions {
+    display: flex;
+    justify-content: center;
+}
+
+#trainingBackBtn {
+    min-width: 180px;
+    padding: 14px 24px;
+    border: 2px solid #cbdce8;
+    border-radius: 12px;
+    background: #fff;
+    color: #4d718a;
+    font-weight: bold;
+}
+
+#trainingBackBtn:hover {
+    background: #edf6fc;
+}
+
+
+/* ========================================
+   育成画面：詳細ポップアップ
+======================================== */
+
+/* 画面全体を覆う背景 */
+.training-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+/* ポップアップ本体 */
+.training-modal {
+    width: 100%;
+    max-width: 850px;
+    min-width: 0;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.training-modal-header h2 {
+    margin: 0;
+}
+
+/* 閉じるボタン */
+.training-close-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f0f0;
+    font-size: 26px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.training-close-btn:hover {
+    background: #ffd9d9;
+}
+
+.training-modal-header .training-coin-display {
+    flex-shrink: 0;
+}
+
+/* ========================================
+   育成ポップアップ：キャラクター詳細
+======================================== */
+
+/* 左：キャラクター / 右：ステータス */
+.training-modal-body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* キャラクタープレビュー */
+.training-character-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    margin: 0;
+    padding: 20px;
+    border-radius: 14px;
+    background: #f3faff;
+}
+
+.training-character-preview img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+#trainingCharacterName {
+    margin: 0;
+    color: #34495e;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#trainingCharacterLevel {
+    color: #64839b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   育成ポップアップ：ステータス
+======================================== */
+
+.training-modal-body .training-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+/* ステータスカード */
+.training-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px;
+    border: 1px solid #e1ecf4;
+    border-radius: 12px;
+    background: #f8fbff;
+}
+
+.training-stat span {
+    color: #718699;
+    font-size: 13px;
+}
+
+.training-stat strong {
+    color: #34495e;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* ========================================
+   育成ポップアップ：レベルアップ・進化
+======================================== */
+
+.training-modal .training-actions-upgrade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* レベルアップエリア */
+.training-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.training-header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.training-upgrade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 0;
+    padding: 16px 10px;
+    border-radius: 14px;
+    background: #fff8e9;
+}
+
+.training-upgrade p {
+    margin: 0;
+    color: #8b795e;
+    font-size: 13px;
+}
+
+.training-upgrade strong {
+    color: #bc8a3e;
+    font-size: 24px;
+}
+
+#trainingUpgradeBtn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #ffb84d;
+    color: #49331a;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#trainingUpgradeBtn:hover:not(:disabled) {
+    background: #ffa726;
+}
+
+#trainingUpgradeBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#trainingPopUpText {
+    font-size: 15px;
+}
+
+/* 進化エリア */
+.training-evolution {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 10px;
+    border-radius: 14px;
+    background: #eaf8ee;
+}
+
+.training-evolution p {
+    margin: 0;
+    color: #63846d;
+    font-size: 13px;
+}
+
+.training-evolution strong {
+    color: #3c9062;
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#trainingEvolutionBtn {
+    width: 100%;
+    padding: 14px 6px;
+    border: none;
+    border-radius: 12px;
+    background: #76c99a;
+    color: #214b33;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#trainingEvolutionBtn:hover:not(:disabled) {
+    background: #59b983;
+}
+
+#trainingEvolutionBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   育成ポップアップ：強化エリア
+======================================== */
+
+.training-strengthen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 10px;
+    border-radius: 14px;
+    background: #eaf2ff;
+}
+
+.training-strengthen p {
+    margin: 0;
+    color: #5878a8;
+    font-size: 13px;
+}
+
+.training-strengthen strong {
+    color: #4169a1;
+    font-size: 20px;
+    text-align: center;
+}
+
+#trainingStrengthenBtn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #82b6f5;
+    color: #23466f;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#trainingStrengthenBtn:hover:not(:disabled) {
+    background: #65a3ed;
+}
+
+#trainingStrengthenBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 育成ボタンの高さ・位置を統一 */
+.training-upgrade,
+.training-strengthen,
+.training-evolution {
+    height: 100%;
+    min-height: 210px;
+}
+
+.training-actions-upgrade button {
+    margin-top: auto;
+}
+
+/* 育成画面 */
+/* 強化素材の表示 */
+.training-materials {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+}
+
+.material-item {
+    flex: none;
+    min-width: 65px;
+    padding: 8px 12px;
+    text-align: center;
+    background: #fff4d3;
+    color: #a77728;
+    border: none;
+    border-radius: 30px;
+}
+
+.material-item span,
+.material-item strong {
+    display: inline;
+    font-size: 14px;
+}
+
+.material-item strong {
+    margin-top: 0;
+    margin-left: 5px;
+    font-size: 14px;
+}
+
+.training-popup-materials {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    background: #fff4d3;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.training-list-header .training-coin-display {
+    margin-left: auto;
+}
+
+/* 育成エリアの文字位置を統一 */
+.training-upgrade,
+.training-strengthen,
+.training-evolution {
+    display: grid;
+    grid-template-rows: 20px 35px 35px 1fr auto;
+    justify-items: center;
+    align-items: center;
+}
+
+/* ========================================
+   育成画面：レスポンシブ（750px以下）
+======================================== */
+
+@media (max-width: 750px) {
+
+    .training-screen {
+        padding: 24px 12px;
+    }
+
+    .training-header h1 {
+        font-size: 25px;
+    }
+
+    .training-character-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .training-modal-body {
+        grid-template-columns: 1fr;
+    }
+
+    .training-modal-body .training-character-preview {
+        height: auto;
+    }
+}
+
+
+/* ========================================
+   育成画面：レスポンシブ（420px以下）
+======================================== */
+
+@media (max-width: 420px) {
+
+    .training-list-header {
+        flex-wrap: wrap;
+    }
+
+    .training-coin-display {
+        gap: 6px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .training-coin-display strong {
+        font-size: 14px;
+    }
+
+    .training-character-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .training-modal {
+        padding: 16px;
+    }
+
+    .training-modal .training-actions-upgrade {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   戦闘画面：全体レイアウト
+======================================== */
+
+#battleScreen {
+    position: relative;
+    height: 100dvh;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.game-container {
+    margin: 0 auto;
+}
+
+/* ========================================
+   戦闘画面の表示設定 途中で大きさ変えてもバグ発生しないようにする
+======================================== */
+/* 戦闘画面のサイズ固定 */
+#battleScreen .game-container {
+    width: 1200px;
+    height: 700px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: clamp(6px, 1.5vh, 15px);
+    transform-origin: top center;
+}
+
+/* ========================================
+   戦闘画面：ヘッダー
+======================================== */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    height: 40px;
+}
+
+.game-header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.restart-btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #263b59;
+    color: #fff;
+    font-weight: bold;
+}
+
+.restart-btn:hover {
+    background: #3c587d;
+}
+
+
+/* ========================================
+   戦闘画面：フィールド
+======================================== */
+
+.battle-field {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+
+    border: 4px solid #fff;
+    border-radius: 16px;
+    /* background: linear-gradient(#bde7fa 0%,
+            #e7f8ff 75%,
+            #d1edc3 75%,
+            #d1edc3 100%); */
+    box-shadow: 0 8px 25px #24374d15;
+    background-color: #bde7fa;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ========================================
+   戦闘画面：ゲーム情報
+======================================== */
+.battle-field .game-info {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 5;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.player-info-group {
+    display: flex;
+    gap: 6px;
+}
+
+.battle-field .info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+
+    width: clamp(100px, 12vw, 145px);
+    padding: 7px 10px;
+
+    border: 1px solid #dce5f0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.battle-field .info-box>span {
+    color: #718298;
+    font-size: 11px;
+}
+
+.battle-field .info-box strong {
+    font-size: 15px;
+}
+
+.money-box strong {
+    color: #d59b35;
+}
+
+.enemy-info-box {
+    margin-left: auto;
+}
+
+/* ========================================
+   戦闘画面：背景装飾
+======================================== */
+/* 地面 */
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    border-top: none;
+    background: transparent;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ========================================
+   戦闘画面：味方・敵拠点
+======================================== */
+.base {
+    position: absolute;
+    bottom: 85px;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    width: 95px;
+    height: 115px;
+
+    border: 4px solid #fff;
+    border-radius: 15px 15px 5px 5px;
+    box-shadow: 0 7px 0 #23354b20;
+}
+
+.player-base {
+    left: 18px;
+    background: #b8dcff;
+}
+
+.enemy-base {
+    right: 18px;
+    background: #ffc6bd;
+}
+
+.base-icon {
+    font-size: 45px;
+}
+
+.base-label {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   戦闘画面：キャラクター
+======================================== */
+
+/* JSで生成するキャラクターの親要素 */
+.character-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* JSで生成するキャラクター */
+.character {
+    position: absolute;
+    bottom: 85px;
+    left: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    font-size: 44px;
+    line-height: 1;
+    user-select: none;
+    will-change: transform;
+}
+
+/* 敵キャラクター */
+.character.enemy {
+    transform: scaleX(-1);
+}
+
+/* キャラクター画像 */
+.character img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   戦闘画面：砦スキル・資金アップグレード
+======================================== */
+
+.upgrade-panel {
+    position: absolute;
+    bottom: 1.5px;
+    left: 10px;
+    z-index: 10;
+
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+
+    border: 2px solid #fff;
+    border-radius: 12px;
+    background: #ffffffd9;
+    box-shadow: 0 3px 10px #00000020;
+}
+
+#upgradeCost {
+    position: relative;
+    top: -3px;
+    font-size: 9px;
+}
+
+.unit-cost.unit-text-gold {
+    font-size: 11px;
+}
+
+
+/* ========================================
+   戦闘画面：出撃メニュー
+======================================== */
+
+.control-panel {
+    position: absolute;
+    bottom: 1.5px;
+    left: 50%;
+    z-index: 10;
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 8px;
+    padding: 5px 15px;
+
+    border: 2px solid #fff;
+    border-radius: 12px;
+    background: #ffffffd9;
+    box-shadow: 0 3px 10px #00000020;
+}
+
+/* 出撃・アップグレードボタン共通 */
+.unit-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+
+    width: 65px;
+    height: 65px;
+    min-height: 0;
+    padding: 4px;
+
+    border: 2px solid #dce5f0;
+    border-radius: 9px;
+    background: #f9fbff;
+    transition: background 0.15s;
+}
+
+.unit-btn:hover:not(:disabled) {
+    background: #dff0ff;
+    border-color: #78b6e7;
+}
+
+.unit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ユニットアイコン */
+.unit-icon {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.control-panel .unit-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* 出撃コスト */
+.unit-cost {
+    color: #bc8a3e;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   戦闘画面：砦スキルのビーム
+======================================== */
+
+/* JSで生成するビーム */
+.beam {
+    position: absolute;
+    width: 100px;
+    height: 5px;
+    z-index: 10;
+
+    border-radius: 10px;
+    background: cyan;
+    box-shadow: 0 0 12px cyan;
+    pointer-events: none;
+
+    /* ビームの回転軸 */
+    transform-origin: left center;
+}
+
+
+/* ========================================
+   戦闘画面：メッセージ
+======================================== */
+
+.message-area {
+    padding: clamp(6px, 1.5vh, 12px);
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+}
+
+.message-area p {
+    margin: 0;
+    color: #66788c;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   戦闘画面：フッター
+======================================== */
+
+.game-footer {
+    padding: 0;
+    color: #8b99aa;
+    font-size: 12px;
+    text-align: center;
+}
+
+#battleScreen .game-footer p {
+    margin: 0;
+}
+
+/* ========================================
+   戦闘画面：倍速ボタン
+======================================== */
+/* 倍速切り替えボタン */
+.game-speed-btn {
+    position: absolute;
+    right: 110px;
+    bottom: 17.5px;
+    z-index: 20;
+
+    width: 80px;
+    height: 50px;
+
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    background: #374151;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px #00000020;
+    transition: background 0.2s;
+}
+
+/* 倍速中 */
+.game-speed-btn.active {
+    background: #e69b23;
+    color: #ffffff;
+}
+
+.game-speed-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* ========================================
+   戦闘画面：AUTO切り替えボタン
+======================================== */
+.auto-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 17.5px;
+    z-index: 10;
+
+    width: 90px;
+    height: 50px;
+
+    border: 2px solid #fff;
+    border-radius: 12px;
+    background: #64748b;
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px #00000020;
+    transition: background 0.2s;
+}
+
+/* AUTO ON */
+.auto-btn.is-active {
+    background: #28a745;
+}
+
+/* ホバー */
+.auto-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* ========================================
+   出撃ボタン：クールタイム演出
+======================================== */
+/* 出撃ボタンを基準にする */
+.control-panel .unit-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* クールタイム表示 */
+.control-panel .cooldown-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+
+    background: conic-gradient(rgba(0, 0, 0, 0.6) 0%,
+            transparent 0%);
+
+    pointer-events: none;
+}
+
+/* ========================================
+   戦闘画面：レスポンシブ（750px以下）
+======================================== */
+
+@media (max-width: 750px) {
+
+    .game-header {
+        align-items: flex-start;
+    }
+
+    .game-header h1 {
+        font-size: 23px;
+    }
+
+    .restart-btn {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .base-icon {
+        font-size: 32px;
+    }
+
+    .base-label {
+        font-size: 10px;
+    }
+
+    .control-panel {
+        bottom: 5px;
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .unit-btn {
+        width: 55px;
+        height: 55px;
+    }
+
+    .unit-icon {
+        font-size: 23px;
+    }
+
+    .unit-cost {
+        font-size: 10px;
+    }
+}
+
+
+/* ========================================
+   戦闘画面：レスポンシブ（600px以下）
+======================================== */
+
+@media (max-width: 600px) {
+
+    .battle-field .game-info {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 6px;
+    }
+
+    .battle-field .info-box {
+        width: 110px;
+        padding: 5px;
+    }
+
+    .battle-field .info-box strong {
+        font-size: 12px;
+    }
+
+    .battle-field .info-box>span {
+        font-size: 10px;
+    }
+}
+
+
+/* ========================================
+   戦闘画面：高さが低い場合（650px以下）
+======================================== */
+
+@media (max-height: 650px) {
+
+    #battleScreen .game-header h1 {
+        font-size: 22px;
+    }
+
+    #battleScreen .game-footer {
+        display: none;
+    }
+
+    #battleScreen .game-header {
+        gap: 8px;
+    }
+
+    #battleScreen .message-area p {
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================
+   勝敗結果ポップアップ
+======================================== */
+
+/* 画面全体を覆う背景 */
+.result-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(17, 24, 39, 0.65);
+}
+
+/* 結果表示の本体 */
+.result-modal {
+    width: min(100%, 420px);
+    padding: 36px 28px;
+
+    border: 4px solid #fff;
+    border-radius: 24px;
+    background: #fffdf8;
+
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* 勝利・敗北のアイコン */
+.result-icon {
+    margin-bottom: 14px;
+    font-size: 70px;
+    line-height: 1;
+}
+
+/* 勝敗結果のタイトル */
+.result-modal h2 {
+    margin: 0 0 12px;
+    color: #374151;
+    font-size: 32px;
+}
+
+/* 結果メッセージ */
+.result-modal p {
+    margin: 0;
+    color: #718298;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   リザルト画面：初回クリア報酬
+======================================== */
+
+.first-clear-rewards {
+    margin-top: 16px;
+    padding: 14px 18px;
+
+    border: 2px solid #e4b74e;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #fff8e5, #ffedbd);
+    color: #95600d;
+}
+
+.first-clear-rewards h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.first-clear-reward-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+.first-clear-reward-row strong {
+    color: #95600d;
+    font-size: 17px;
+}
+
+/* 報酬追加によるポップアップの見切れ防止 */
+.result-modal {
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+/* ========================================
+   勝敗結果：操作ボタン
+======================================== */
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* 結果画面のボタン共通 */
+.result-btn {
+    flex: 1;
+    padding: 14px 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.result-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* もう一度挑戦 */
+.retry-btn {
+    background: #ffb84d;
+    color: #49331a;
+}
+
+.retry-btn:hover {
+    background: #ffa726;
+}
+
+/* ホームへ戻る */
+.result-home-btn {
+    background: #e5edf5;
+    color: #4d718a;
+}
+
+.result-home-btn:hover {
+    background: #d5e3ef;
+}
+
+/* ========================================
+   勝敗結果：画面高さが低い場合
+======================================== */
+@media (max-height: 500px) {
+
+    .result-modal {
+        padding: 18px 24px;
+    }
+
+    .result-icon {
+        margin-bottom: 6px;
+        font-size: 40px;
+    }
+
+    .result-modal h2 {
+        margin-bottom: 6px;
+        font-size: 24px;
+    }
+
+    .result-actions {
+        margin-top: 14px;
+    }
+}
+
+/* ========================================
+   ガチャ画面
+======================================== */
+.gacha-screen {
+    min-height: 100dvh;
+    height: auto;
+    padding: 12px 20px;
+    overflow: visible;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("images/backgrounds/gacha.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.gacha-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ヘッダー */
+.gacha-ticket-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: #fff4d3;
+    color: #a77728;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* メイン */
+
+.gacha-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gacha-section {
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(50, 70, 90, 0.08);
+}
+
+.gacha-section h2 {
+    margin: 0;
+    color: #34495e;
+    font-size: 20px;
+}
+
+.gacha-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    .gacha-section-header {
+        flex-wrap: wrap;
+    }
+}
+
+/* ガチャバナー */
+.gacha-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 110px;
+    padding: 12px;
+    border: 3px solid #ffd5df;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff0f3, #ffe5c9);
+    text-align: center;
+}
+
+.gacha-banner-icon {
+    font-size: 48px;
+}
+
+.gacha-banner p {
+    margin: 0;
+    color: #b56d82;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ガチャボタン */
+.gacha-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.gacha-buttons button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 180px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform .2s, opacity .2s;
+}
+
+.gacha-buttons button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+.gacha-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.gacha-buttons button small {
+    font-size: 12px;
+}
+
+#gachaSingleBtn {
+    background: #ffb84d;
+    color: #49331a;
+}
+
+#gachaTenBtn {
+    background: #f48ca9;
+    color: #fff;
+}
+
+/* メッセージ */
+.gacha-message {
+    min-height: 20px;
+    margin: 8px 0 0;
+    color: #e07a45;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ガチャ結果 */
+.gacha-result-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    min-height: 90px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 14px;
+    background: #f8fbff;
+}
+
+.gacha-empty {
+    grid-column: 1 / -1;
+    align-self: center;
+    margin: 0;
+    color: #81909d;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* 後からJSで生成するキャラカード用 */
+.gacha-result-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    border: 2px solid #e1ecf4;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.gacha-result-card img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.gacha-result-card strong {
+    color: #34495e;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ホームに戻る */
+
+.gacha-actions {
+    display: flex;
+    justify-content: center;
+}
+
+#gachaBackBtn {
+    min-width: 180px;
+    padding: 10px 20px;
+    border: 2px solid #cbdce8;
+    border-radius: 12px;
+    background: #fff;
+    color: #4d718a;
+    font-weight: bold;
+}
+
+#gachaBackBtn:hover {
+    background: #edf6fc;
+}
+
+.gacha-result-area {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px dashed #e1ecf4;
+}
+
+.gacha-result-area h3 {
+    margin: 0 0 10px;
+    color: #34495e;
+    font-size: 18px;
+}
+
+/* レスポンシブ */
+
+@media (max-width: 600px) {
+    .gacha-screen {
+        padding: 24px 12px;
+    }
+
+    .gacha-section {
+        padding: 16px;
+    }
+
+    .gacha-buttons {
+        gap: 10px;
+    }
+
+    .gacha-buttons button {
+        padding: 12px 6px;
+        font-size: 15px;
+    }
+
+    .gacha-result-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ========================================
+   機能解放通知
+======================================== */
+/* 機能解放ポップアップ */
+.unlock-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.unlock-overlay[hidden] {
+    display: none;
+}
+
+.unlock-popup {
+    box-sizing: border-box;
+    width: 420px;
+    max-width: 90%;
+    padding: 30px;
+    background: linear-gradient(180deg, #fff9e8, #f3dfad);
+    border: 4px solid #c69a43;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    color: #75451c;
+}
+
+.unlock-label {
+    margin: 0;
+    color: #a47725;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.unlock-popup h2 {
+    margin: 10px 0;
+    font-size: 32px;
+}
+
+.unlock-icon {
+    margin: 15px 0;
+    font-size: 60px;
+}
+
+.unlock-popup h3 {
+    margin: 10px 0;
+    font-size: 24px;
+}
+
+#unlockMessage {
+    margin: 15px 0 25px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.unlock-close-btn {
+    width: 80%;
+    padding: 12px;
+    border: 2px solid #8c5a20;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #d9a64e, #a66d30);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.unlock-close-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* ========================================================================
+   ▼▼▼ スマホ対応（ここから下はスマホ対応のために追加した部分） ▼▼▼
+   ・PCでの表示は変わらないように、ほとんどをメディアクエリの中に書いています
+   ・ゲームの処理（座標・当たり判定など）には一切影響しません
+======================================================================== */
+
+/* ----------------------------------------
+   戦闘画面を常に画面の中央に表示する
+   ※PCでは今までどおり中央、スマホでは右にずれてはみ出していたのを修正
+   ※hidden属性を壊さないように :not([hidden]) を付けています
+---------------------------------------- */
+#battleScreen:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#battleScreen .game-container {
+    flex: 0 0 auto;
+}
+
+/* ----------------------------------------
+   縦向きのときの「横向きにしてね」表示
+   ※普段は非表示。タッチ端末を縦に持ったときだけ表示されます
+---------------------------------------- */
+.rotate-notice {
+    display: none;
+}
+
+@media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+    .rotate-notice {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 24px;
+        background: #fff8ec;
+        color: #4a3b2a;
+        text-align: center;
+    }
+
+    .rotate-notice-icon {
+        font-size: 64px;
+        animation: rotate-notice-turn 2s ease-in-out infinite;
+    }
+
+    .rotate-notice-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .rotate-notice-text {
+        margin: 0;
+        font-size: 14px;
+        color: #7a6650;
+    }
+
+    /* 縦向きの間は後ろの画面をスクロールさせない */
+    body {
+        overflow: hidden;
+    }
+}
+
+@keyframes rotate-notice-turn {
+    0%,
+    20% {
+        transform: rotate(0deg);
+    }
+
+    50%,
+    70% {
+        transform: rotate(-90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* ----------------------------------------
+   タッチ操作の調整（タッチ端末だけ）
+   ・ダブルタップでの拡大を防ぐ
+   ・タップしたときの青い枠を消す
+   ・長押しで文字選択や画像保存メニューが出ないようにする
+---------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+    html {
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+    }
+
+    button,
+    img {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    img {
+        -webkit-user-drag: none;
+    }
+
+    #battleScreen,
+    #battleScreen * {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+}
+
+/* ----------------------------------------
+   スマホを横向きにしたとき（画面の高さが低いとき）の各画面の調整
+   ※PCのブラウザでは通常この条件にならないので、PCの見た目は変わりません
+---------------------------------------- */
+@media (orientation: landscape) and (max-height: 540px) {
+
+    /* 各画面の中身をまとめて縮小して、1画面に収まりやすくする */
+    .title-screen .menu-card,
+    .stage-screen .menu-card,
+    .home-container,
+    .party-container,
+    .training-container,
+    .gacha-container,
+    .training-modal,
+    .auto-setting-modal,
+    .unlock-popup {
+        zoom: 0.62;
+    }
+
+    /* ホーム画面：大きなわんこアイコンを省略し、メニューを横一列に並べる */
+    .home-header {
+        padding: 16px 24px 18px;
+    }
+
+    .home-hero {
+        padding-top: 8px;
+    }
+
+    .home-hero-icon {
+        display: none;
+    }
+
+    .home-main {
+        padding: 20px 28px;
+    }
+
+    .home-heading {
+        margin-bottom: 14px;
+    }
+
+    .home-menu {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .home-menu-btn {
+        min-height: 150px;
+    }
+
+    /* ポップアップ：画面に収まらないときは、背景ごとスクロールして全部見られるようにする */
+    .training-overlay,
+    .auto-setting-overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    .training-modal,
+    .auto-setting-modal {
+        max-height: none;
+        margin: auto 0;
+    }
+
+    /* 戦闘画面の情報欄（拠点HP・所持金）の幅をPCと同じにして、数字が折り返さないようにする
+       ※戦闘画面は1200pxの画面を縮小して表示しているので、PCと同じ幅で問題ありません */
+    .battle-field .info-box {
+        width: 145px;
+    }
+}
