@@ -346,9 +346,6 @@ button {
 
 /* オート設定ボタン */
 .auto-setting-btn {
-    position: absolute;
-    right: 0;
-
     padding: 10px 16px;
     border: 2px solid #ffcc85;
     border-radius: 12px;
@@ -413,8 +410,9 @@ button {
 
 /* タイトル部分 */
 .auto-modal-header {
+    position: relative;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     gap: 16px;
 }
@@ -427,15 +425,16 @@ button {
 
 /* 閉じるボタン */
 .auto-modal-close {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
     width: 36px;
     height: 36px;
-
     border: none;
     border-radius: 50%;
-
     background: #f1f3f6;
     color: #64748b;
-
     font-size: 26px;
     cursor: pointer;
 }
@@ -627,109 +626,348 @@ button {
     }
 }
 
-
 /* ========================================
-   ホーム画面
+   ホーム画面：全体レイアウト
 ======================================== */
 
-.home-screen {
-    min-height: 100vh;
-    padding: 30px 20px;
-    background:
-        radial-gradient(circle at 15% 20%, #fff9dc 0, transparent 35%),
-        linear-gradient(160deg, #d7f2ff, #eaf8ff 55%, #fff2d9);
-    font-family: inherit;
-}
-
-.home-container {
-    width: min(100%, 900px);
-    margin: 0 auto;
-    overflow: hidden;
-    border: 4px solid #fff;
-    border-radius: 28px;
-    background: rgba(255, 253, 248, 0.85);
-    box-shadow: 0 18px 50px rgba(64, 115, 147, 0.18);
-}
-
 #homeScreen {
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(8px, 2vh, 20px);
+    overflow: hidden;
+
     background-image: url("images/backgrounds/home.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+
+    display: grid;
+    place-items: center;
 }
+
+.home-container {
+    width: min(100%, 1000px);
+    height: 100%;
+    max-height: 800px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(6px, 1.5vh, 16px);
+}
+
 
 /* ========================================
    ホーム画面：ヘッダー
 ======================================== */
 
 .home-header {
-    padding: 24px 32px 38px;
-    background: rgba(114, 197, 238, 0.70);
-    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 16px;
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    background: rgba(255, 253, 248, 0.92);
+
+    box-shadow: 0 4px 12px #00000015;
 }
 
-.home-top {
+.home-logo {
+    margin: 0;
+    color: #59442e;
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: 900;
+}
+
+.home-currency {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.home-coin,
+.home-ticket {
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    background: #fff4d3;
+    color: #a77728;
+
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   ホーム画面：設定ボタン
+======================================== */
+
+.home-setting-btn {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    padding: 0;
+    border: 2px solid #ded5c4;
+    border-radius: 12px;
+
+    background: #fffaf0;
+    font-size: 24px;
+
+    transition: background 0.2s;
+}
+
+.home-setting-btn:hover {
+    background: #f0e4cd;
+}
+
+/* ========================================
+   ホーム画面：設定ポップアップ
+======================================== */
+
+/* 背景オーバーレイ */
+.home-setting-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* ポップアップ本体 */
+.home-setting-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+
+    padding: clamp(14px, 3vh, 28px);
+
+    border: 3px solid #ded5c4;
+    border-radius: 20px;
+
+    background: #fffdf8;
+    color: #59442e;
+
+    box-shadow: 0 12px 40px #00000040;
+}
+
+/* ========================================
+   設定：ヘッダー
+======================================== */
+
+.home-setting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+
+    border-bottom: 2px solid #eee4d4;
+}
+
+.home-setting-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* ========================================
+   設定：項目一覧
+======================================== */
+
+.home-setting-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home-setting-item {
+    padding: 16px;
+
+    border: 2px solid #eee4d4;
+    border-radius: 14px;
+
+    background: #fffaf0;
+}
+
+/* 項目名と操作ボタン */
+.home-setting-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
 }
 
-.home-logo,
-.home-coin {
-    padding: 9px 16px;
-    border-radius: 30px;
+.home-setting-row strong {
+    font-size: 16px;
+}
+
+/* ========================================
+   設定：ON・OFFボタン
+======================================== */
+
+.home-setting-toggle {
+    display: flex;
+    gap: 6px;
+}
+
+.home-setting-toggle button {
+    min-width: 65px;
+    padding: 8px 14px;
+
+    border: 2px solid #ded5c4;
+    border-radius: 8px;
+
     background: #fff;
-    font-size: 13px;
-    font-weight: 800;
+    color: #8b795e;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: background 0.2s;
 }
 
-.home-logo {
-    color: #4686a8;
+.home-setting-toggle button:hover {
+    background: #eee4d4;
 }
 
-.home-coin {
-    color: #a77728;
-    background: #fff4d3;
+/* JSで選択中のボタンに付与 */
+.home-setting-toggle button.is-active {
+    border-color: #69ae7e;
+    background: #ddf5e3;
+    color: #39784c;
 }
 
-.home-hero {
-    padding: 28px 0 0;
+/* OFF選択時 */
+#bgmOffBtn.is-active {
+    border-color: #d88c8c;
+    background: #ffe2e2;
+    color: #a64c4c;
+}
+
+/* ========================================
+   設定：音量スライダー
+======================================== */
+
+
+/* 未実装の設定項目 */
+.home-setting-item.setting-disabled {
+    opacity: 0.5;
+}
+
+.setting-disabled span {
+    font-size: 12px;
+}
+
+/* ========================================
+   設定：説明文・閉じるボタン
+======================================== */
+
+.home-setting-description {
+    margin: 16px 0;
+
+    color: #8b795e;
+    font-size: 12px;
     text-align: center;
 }
 
-.home-hero-icon {
-    display: block;
-    margin-bottom: 12px;
-    font-size: 76px;
-    filter: drop-shadow(0 7px 3px rgba(0, 0, 0, 0.08));
+.home-setting-actions {
+    display: flex;
+    justify-content: center;
 }
 
-.home-hero h1 {
-    margin: 0 0 8px;
-    font-size: clamp(28px, 5vw, 44px);
-    font-weight: 900;
-    text-shadow: 2px 3px 0 rgba(52, 131, 171, 0.25);
+#homeSettingBackBtn {
+    width: 100%;
+    max-width: 220px;
+    padding: 12px 20px;
+
+    border: 2px solid #ded5c4;
+    border-radius: 12px;
+
+    background: #eee4d4;
+    color: #59442e;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#homeSettingBackBtn:hover {
+    background: #e4d5bd;
+}
+
+/* ========================================
+   設定：高さが低い画面への対応
+======================================== */
+
+@media (max-height: 500px) {
+
+    .home-setting-header {
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+    }
+
+    .home-setting-header h2 {
+        font-size: 20px;
+    }
+
+    .home-setting-body {
+        gap: 8px;
+    }
+
+    .home-setting-item {
+        padding: 10px;
+    }
+
+
+    .home-setting-description {
+        margin: 8px 0;
+    }
+
+    #homeSettingBackBtn {
+        padding: 8px 16px;
+    }
+}
+
+/* ========================================
+   ホーム画面：背景表示エリア
+======================================== */
+
+.home-hero {
+    min-height: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
 }
 
 .home-hero p {
-    font-weight: 700;
-}
+    margin: 0 0 8px;
+    padding: 10px 28px;
 
-.home-ticket {
-    padding: 9px 16px;
-    border-radius: 30px;
-    background: #fff4d3;
-    color: #a77728;
-    font-size: 13px;
-    font-weight: 800;
-}
+    border: 2px solid #fff;
+    border-radius: 20px;
+    background: rgba(60, 40, 20, 0.85);
 
-.home-currency {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    color: #fff;
+    font-size: clamp(16px, 3vh, 24px);
+    font-weight: bold;
+
+    box-shadow: 0 3px 10px #00000030;
 }
 
 /* ========================================
@@ -737,40 +975,68 @@ button {
 ======================================== */
 
 .home-main {
-    padding: 34px;
-}
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1.5vh, 14px);
 
-.home-heading {
-    margin-bottom: 24px;
-    color: #44566b;
-    font-size: 22px;
-    text-align: center;
+    padding: clamp(8px, 2vh, 20px);
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+
+    background: rgba(255, 253, 248, 0.88);
+    box-shadow: 0 6px 20px #00000015;
 }
 
 .home-menu {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(6px, 1.5vh, 12px);
 }
+
+
+/* ========================================
+   ホーム画面：共通メニューボタン
+======================================== */
 
 .home-menu-btn {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    min-height: 185px;
-    padding: 24px 12px;
-    border: 3px solid rgba(255, 255, 255, 0.9);
-    border-radius: 22px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    gap: 4px;
+
+    min-width: 0;
+    height: clamp(80px, 21vh, 160px);
+    padding: 6px;
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+
+    box-shadow: 0 3px 0 #00000015;
+
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.home-menu-icon {
+    font-size: clamp(24px, 5vh, 40px);
+    line-height: 1;
+}
+
+.home-menu-btn strong {
+    color: #374151;
+    font-size: clamp(13px, 2.6vh, 20px);
+}
+
+.home-menu-btn small {
+    color: #66758a;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 .home-menu-btn:hover:not(:disabled) {
-    transform: translateY(-5px);
-    box-shadow: 0 11px 0 rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+    filter: brightness(1.04);
 }
 
 .home-menu-btn:active:not(:disabled) {
@@ -778,33 +1044,44 @@ button {
 }
 
 .home-menu-btn:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
-    opacity: 0.65;
 }
 
-.home-menu-icon {
-    font-size: 54px;
+
+/* ========================================
+   ホーム画面：ステージ選択ボタン
+======================================== */
+
+#homeStageBtn {
+    width: 100%;
+    height: clamp(65px, 13vh, 100px);
+
+    flex-direction: row;
+    gap: 16px;
+
+    border: 2px solid #f5d49a;
+    background: linear-gradient(135deg, #b98149, #986033);
 }
 
-.home-menu-btn strong {
-    color: #374151;
-    font-size: 22px;
+#homeStageBtn .home-menu-icon {
+    font-size: clamp(28px, 6vh, 46px);
 }
 
-.home-menu-btn small {
-    color: #66758a;
-    font-size: 13px;
-    font-weight: 700;
+#homeStageBtn strong {
+    color: #fff;
+    font-size: clamp(18px, 3.5vh, 28px);
+}
+
+#homeStageBtn small {
+    color: #ffebcf;
+    font-size: 12px;
 }
 
 
 /* ========================================
    ホーム画面：メニューごとの色
 ======================================== */
-
-.stage-menu {
-    background: #fff0c9;
-}
 
 .party-menu {
     background: #e9e5ff;
@@ -818,38 +1095,61 @@ button {
     background: #ffe2e9;
 }
 
+.castle-menu {
+    background: #e2e9f2;
+}
+
+.shop-menu {
+    background: #fff0c9;
+}
+
+.book-menu {
+    background: #e8e3d9;
+}
+
+
 /* ========================================
-   ホーム画面：お知らせ・戻るボタン
+   ホーム画面：タイトルに戻る
 ======================================== */
 
 .home-back-btn {
-    display: block;
-    margin: 28px auto 0;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 12px;
-    background: #e9edf2;
-    color: #566477;
+    align-self: center;
+
+    padding: 8px 20px;
+
+    border: 1px solid #ded5c4;
+    border-radius: 10px;
+
+    background: #fffaf0;
+    color: #665747;
+
+    font-size: 13px;
     font-weight: bold;
-    cursor: pointer;
 }
 
 .home-back-btn:hover {
-    background: #dce4ec;
+    background: #eee4d4;
 }
 
-/* セーブデータ削除ボタン */
+
+/* ========================================
+   タイトル画面：セーブデータ削除
+======================================== */
+
 .delete-save-btn {
     display: block;
     margin: 20px auto 0;
     padding: 10px 20px;
+
     border: none;
     border-radius: 10px;
+
     background: #e57373;
     color: white;
+
     font-size: 14px;
     font-weight: bold;
-    cursor: pointer;
+
     transition: background 0.2s;
 }
 
@@ -857,54 +1157,392 @@ button {
     background: #d95353;
 }
 
-/* ========================================
-   ホーム画面：フッター
-======================================== */
-
-.home-footer {
-    padding: 20px;
-    background: rgba(245, 248, 251, 0.85);
-    color: #9ca3af;
-    text-align: center;
-    font-size: 12px;
-    letter-spacing: 3px;
-}
 
 /* ========================================
-   ホーム画面：レスポンシブ
+   ホーム画面：横幅が狭い場合
 ======================================== */
 
 @media (max-width: 600px) {
 
-    .home-screen {
-        padding: 12px;
-    }
-
     .home-header {
-        padding: 20px 16px 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px;
     }
 
-    .home-main {
-        padding: 24px 16px;
+    .home-currency {
+        gap: 6px;
     }
 
-    .home-menu {
-        gap: 12px;
+    .home-coin,
+    .home-ticket {
+        padding: 6px 10px;
+        font-size: 12px;
     }
 
-    .home-menu-btn {
-        min-height: 150px;
-        padding: 16px 8px;
+    .home-setting-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
     }
 
-    .home-menu-icon {
-        font-size: 42px;
+    #homeStageBtn {
+        gap: 8px;
     }
 
     .home-menu-btn strong {
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   ホーム画面：画面の高さが低い場合
+======================================== */
+
+@media (max-height: 500px) {
+
+    #homeScreen {
+        padding: 6px;
+    }
+
+    .home-container {
+        gap: 6px;
+    }
+
+    .home-header {
+        padding: 4px 10px;
+    }
+
+    .home-logo {
         font-size: 16px;
     }
 
+    .home-setting-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    .home-hero p {
+        display: none;
+    }
+
+    .home-main {
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .home-menu {
+        gap: 6px;
+    }
+
+    .home-menu-btn {
+        height: 52px;
+        flex-direction: row;
+        gap: 5px;
+        padding: 4px;
+    }
+
+    .home-menu-icon {
+        font-size: 22px;
+    }
+
+    .home-menu-btn strong {
+        font-size: 13px;
+    }
+
+    .home-menu-btn small {
+        display: none;
+    }
+
+    #homeStageBtn {
+        height: 44px;
+    }
+
+    #homeStageBtn strong {
+        font-size: 18px;
+    }
+
+    #homeStageBtn .home-menu-icon {
+        font-size: 24px;
+    }
+
+    .home-back-btn {
+        padding: 5px 16px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   冒険モード選択画面：全体レイアウト
+======================================== */
+
+#adventureScreen {
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(8px, 2vh, 20px);
+    overflow: hidden;
+
+    background-image: url("images/backgrounds/stageSelect.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.adventure-container {
+    width: min(100%, 1000px);
+    height: 100%;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(8px, 2vh, 20px);
+}
+
+
+/* ========================================
+   冒険モード選択画面：ヘッダー
+======================================== */
+
+.adventure-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 16px;
+
+    border: 2px solid #fff;
+    border-radius: 14px;
+    background: rgba(255, 253, 248, 0.92);
+
+    box-shadow: 0 4px 12px #00000015;
+}
+
+.adventure-header h1 {
+    margin: 0;
+    color: #59442e;
+    font-size: clamp(16px, 2.5vw, 24px);
+}
+
+.adventure-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ========================================
+   冒険モード選択画面：戻るボタン
+======================================== */
+
+.adventure-back-btn {
+    flex-shrink: 0;
+    padding: 8px 16px;
+
+    border: 1px solid #ded5c4;
+    border-radius: 10px;
+
+    background: #fffaf0;
+    color: #665747;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: background 0.2s;
+}
+
+.adventure-back-btn:hover {
+    background: #eee4d4;
+}
+
+/* ========================================
+   冒険モード選択画面：メニュー配置
+======================================== */
+
+.adventure-menu {
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(8px, 2vh, 18px);
+    padding: clamp(6px, 1.5vh, 16px);
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+
+    background: rgba(255, 253, 248, 0.7);
+}
+
+
+/* ========================================
+   冒険モード選択画面：共通ボタン
+======================================== */
+
+.adventure-btn {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border: 3px solid #fff;
+    border-radius: 16px;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 4px 8px #00000025;
+
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.adventure-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.adventure-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.adventure-btn:disabled {
+    filter: grayscale(0.65);
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   冒険モード選択画面：各モードの背景
+======================================== */
+
+/* 前編 */
+.adventure-first {
+    background-color: #86b96d;
+    background-image: url("images/backgrounds/battleField/back/stage1.webp");
+}
+
+/* 後編 */
+.adventure-second {
+    background-color: #7596bb;
+    background-image: url("images/backgrounds/battleField/back/stage5.webp");
+}
+
+/* 特殊ダンジョン */
+.adventure-dungeon {
+    background-color: #655582;
+    background-image: url("images/backgrounds/battleField/back/stage4.webp");
+}
+
+/* 防衛戦 */
+.adventure-defense {
+    background-color: #ad8b65;
+    background-image: url("images/backgrounds/battleField/back/stage3.webp");
+}
+
+
+/* ========================================
+   冒険モード選択画面：ボタン内の文字
+======================================== */
+
+.adventure-info {
+    width: 100%;
+    padding: clamp(6px, 1.5vh, 16px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    background: rgba(60, 40, 20, 0.85);
+    color: #fff;
+}
+
+.adventure-info strong {
+    font-size: clamp(16px, 3.5vh, 28px);
+    font-weight: bold;
+}
+
+.adventure-info span {
+    font-size: clamp(11px, 1.8vh, 15px);
+    color: #ffebcf;
+}
+
+
+/* ========================================
+   冒険モード選択画面：横幅が狭い場合
+======================================== */
+
+@media (max-width: 600px) {
+
+    .adventure-header {
+        padding: 8px;
+    }
+
+    .adventure-header h1 {
+        font-size: 16px;
+    }
+
+    .adventure-back-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    .adventure-info strong {
+        font-size: 16px;
+    }
+
+    .adventure-btn {
+        border-width: 2px;
+        border-radius: 12px;
+    }
+}
+
+
+/* ========================================
+   冒険モード選択画面：高さが低い場合
+======================================== */
+
+@media (max-height: 500px) {
+
+    #adventureScreen {
+        padding: 6px;
+    }
+
+    .adventure-container {
+        gap: 6px;
+    }
+
+    .adventure-header {
+        padding: 4px 10px;
+    }
+
+    .adventure-menu {
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .adventure-info {
+        padding: 4px;
+        gap: 2px;
+    }
+
+    .adventure-info strong {
+        font-size: 16px;
+    }
+
+    .adventure-info span {
+        font-size: 11px;
+    }
 }
 
 /* ========================================
@@ -920,12 +1558,6 @@ button {
     background-attachment: fixed;
 }
 
-/* .party-screen {
-    min-height: 100vh;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, #dff4ff, #fff5d9);
-    font-family: inherit;
-} */
 
 .party-container {
     width: 100%;
@@ -938,10 +1570,8 @@ button {
 ======================================== */
 .party-header {
     background: rgba(255, 255, 255, 0.95);
-    padding: 5px;
     border-radius: 18px;
 
-    margin-bottom: 28px;
     text-align: center;
 }
 
@@ -954,9 +1584,7 @@ button {
 }
 
 .party-header h1 {
-    margin-bottom: 10px;
     color: #243447;
-    font-size: 32px;
 }
 
 .party-header>p:last-child {
@@ -968,20 +1596,11 @@ button {
    編成画面：メイン・セクション
 ======================================== */
 .party-main {
-    display: flex;
     flex-direction: column;
-    gap: 24px;
 }
 
-/* .party-section {
-    padding: 24px;
-    border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 6px 20px rgba(50, 70, 90, 0.08);
-} */
 
 .party-section {
-    padding: 24px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.90);
     box-shadow: 0 6px 20px rgba(50, 70, 90, 0.08);
@@ -992,7 +1611,6 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 20px;
 }
 
 .party-section-header h2 {
@@ -1006,6 +1624,32 @@ button {
     color: #455468;
     font-size: 15px;
     font-weight: bold;
+}
+
+/* 所持数・ソートボタンの配置 */
+.party-owned-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ソートボタン */
+.party-sort-btn {
+    padding: 5px 14px;
+    border: 2px solid #b8d2e3;
+    border-radius: 8px;
+    background: #f3faff;
+    color: #455468;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.party-sort-btn:hover {
+    background: #e2f4ff;
+    border-color: #5ba6d8;
 }
 
 /* ========================================
@@ -1022,10 +1666,8 @@ button {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 8px;
 
     min-width: 0;
-    min-height: 125px;
 
     border: 2px dashed #b8d2e3;
     border-radius: 14px;
@@ -1052,47 +1694,25 @@ button {
 }
 
 /* JSで編成済みの枠に付与するクラス */
-.party-slot.is-filled {
-    border: 2px solid #6bb6e4;
-    background: #eaf7ff;
-}
 
 /* 編成枠に表示するキャラクター画像 */
 .party-slot img {
-    width: 65px;
-    height: 65px;
     object-fit: contain;
 }
 
 /* 編成方法の説明 */
 .party-help {
-    margin-top: 18px;
     color: #455468;
-    font-size: 13px;
     text-align: center;
 }
 
 /* ========================================
    編成画面：所持キャラクター一覧
 ======================================== */
-.owned-character-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-
-    max-height: 400px;
-    overflow-y: auto;
-    padding: 4px;
-}
 
 /* JSで生成するキャラクターカード */
 .owned-character-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
     min-width: 0;
-    padding: 14px;
 
     background: #f8fbff;
     border: 2px solid #e1ecf4;
@@ -1125,30 +1745,24 @@ button {
 /* キャラクター名・レベル */
 .owned-character-info {
     min-width: 0;
-    display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
 .owned-character-name {
     color: #26364b;
-    font-size: 15px;
     font-weight: bold;
     overflow-wrap: anywhere;
 }
 
 .owned-character-level {
     color: #455468;
-    font-size: 13px;
 }
 
 /* ========================================
    編成画面：メッセージ・操作ボタン
 ======================================== */
 .party-message {
-    min-height: 24px;
-    margin: 10px 0 0;
-    padding: 6px 12px;
     color: #9a4b16;
     font-size: 14px;
     font-weight: bold;
@@ -1158,13 +1772,10 @@ button {
 .party-actions {
     display: flex;
     justify-content: center;
-    gap: 14px;
 }
 
 .party-save-btn,
 .party-back-btn {
-    min-width: 180px;
-    padding: 14px 24px;
     border: none;
     border-radius: 12px;
     font-size: 15px;
@@ -1204,53 +1815,20 @@ button {
         padding: 24px 12px;
     }
 
-    .party-header h1 {
-        font-size: 25px;
-    }
-
-    .party-section {
-        padding: 16px;
-    }
 
     .party-slots {
         gap: 6px;
     }
 
-    .party-slot {
-        min-height: 90px;
-        gap: 4px;
-    }
 
     .party-slot-empty {
         font-size: 26px;
     }
 
-    .party-slot img {
-        width: 45px;
-        height: 45px;
-    }
-
-    .owned-character-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .owned-character-card {
-        padding: 10px;
-        gap: 8px;
-    }
 
     .owned-character-image {
         width: 48px;
         height: 48px;
-    }
-
-    .party-actions {
-        flex-direction: column;
-    }
-
-    .party-save-btn,
-    .party-back-btn {
-        width: 100%;
     }
 }
 
@@ -1261,27 +1839,16 @@ button {
 
 @media (max-width: 420px) {
 
-    .party-slot {
-        min-height: 72px;
-    }
 
     .party-slot small {
         font-size: 10px;
-    }
-
-    .owned-character-list {
-        grid-template-columns: 1fr;
     }
 }
 
 /* ========================================
    キャラクター育成画面
 ======================================== */
-/* .training-screen {
-    min-height: 100vh;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, #dff4ff, #fff5d9);
-} */
+
 .training-screen {
     min-height: 100vh;
     padding: 40px 20px;
@@ -1302,11 +1869,9 @@ button {
    育成画面：ヘッダー
 ======================================== */
 .training-header {
-    margin-bottom: 28px;
     text-align: center;
 
     background: rgba(255, 255, 255, 0.95);
-    padding: 5px;
     border-radius: 18px;
 }
 
@@ -1318,9 +1883,7 @@ button {
 }
 
 .training-header h1 {
-    margin: 10px 0;
     color: #34495e;
-    font-size: 32px;
 }
 
 .training-header>p:last-child {
@@ -1332,11 +1895,8 @@ button {
    育成画面：メイン
 ======================================== */
 .training-main {
-    display: flex;
     flex-direction: column;
-    gap: 20px;
 
-    padding: 24px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.95);
 }
@@ -1346,8 +1906,6 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
 }
 
 .training-list-header h2 {
@@ -1377,9 +1935,6 @@ button {
 
 .training-character-list {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
-    max-height: none;
     overflow: visible;
     padding: 4px;
 }
@@ -1389,8 +1944,6 @@ button {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 14px 8px;
     border: 2px solid #e1ecf4;
     border-radius: 12px;
     background: #f8fbff;
@@ -1405,31 +1958,15 @@ button {
 }
 
 /* 選択中のキャラクター */
-.training-character-card.is-selected {
-    border-color: #5ba6d8;
-    background: #e2f4ff;
-}
 
 /* キャラクター画像 */
 .training-character-card img {
-    width: 65px;
-    height: 65px;
     object-fit: contain;
 }
 
 /* キャラクター名 */
-.training-character-card .training-card-name {
-    color: #34495e;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-}
 
 /* キャラクターレベル */
-.training-character-card .training-card-level {
-    color: #718699;
-    font-size: 12px;
-}
 
 
 /* ========================================
@@ -1437,10 +1974,8 @@ button {
 ======================================== */
 
 .training-message {
-    min-height: 20px;
     margin: 0;
     color: #e07a45;
-    font-size: 14px;
     text-align: center;
 }
 
@@ -1451,7 +1986,6 @@ button {
 
 #trainingBackBtn {
     min-width: 180px;
-    padding: 14px 24px;
     border: 2px solid #cbdce8;
     border-radius: 12px;
     background: #fff;
@@ -1728,7 +2262,7 @@ button {
     gap: 12px;
     padding: 16px 10px;
     border-radius: 14px;
-    background: #eaf2ff;
+    background: #e1f9ff;
 }
 
 .training-strengthen p {
@@ -1806,6 +2340,12 @@ button {
     font-size: 14px;
 }
 
+.material-item img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
 .training-popup-materials {
     display: flex;
     justify-content: space-around;
@@ -1815,6 +2355,25 @@ button {
     background: #fff4d3;
     border-radius: 8px;
     font-size: 14px;
+}
+
+.training-popup-materials img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.training-popup-materials>span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#trainingStrengthenImage {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
 }
 
 .training-list-header .training-coin-display {
@@ -1841,13 +2400,6 @@ button {
         padding: 24px 12px;
     }
 
-    .training-header h1 {
-        font-size: 25px;
-    }
-
-    .training-character-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 
     .training-modal-body {
         grid-template-columns: 1fr;
@@ -1865,9 +2417,6 @@ button {
 
 @media (max-width: 420px) {
 
-    .training-list-header {
-        flex-wrap: wrap;
-    }
 
     .training-coin-display {
         gap: 6px;
@@ -1879,9 +2428,6 @@ button {
         font-size: 14px;
     }
 
-    .training-character-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
     .training-modal {
         padding: 16px;
@@ -1892,6 +2438,197 @@ button {
     }
 }
 
+/* ========================================
+   育成ポップアップ：高さが低い画面への対応
+======================================== */
+
+@media (max-height: 750px) {
+
+    .training-overlay {
+        padding: 8px;
+    }
+
+    .training-modal {
+        max-height: calc(100dvh - 16px);
+        padding: 14px;
+    }
+
+    /* ヘッダー */
+    .training-modal-header h2 {
+        font-size: 18px;
+    }
+
+    /* キャラクター詳細 */
+    .training-modal-body {
+        gap: 10px;
+    }
+
+    .training-character-preview {
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .training-character-preview img {
+        width: 85px;
+        height: 85px;
+    }
+
+    /* ステータス */
+    .training-modal-body .training-stats {
+        gap: 6px;
+    }
+
+    .training-stat {
+        padding: 5px;
+        gap: 2px;
+    }
+
+    .training-stat span {
+        font-size: 11px;
+    }
+
+    .training-stat strong {
+        font-size: 14px;
+    }
+
+    /* レベルアップ・強化・進化 */
+    .training-modal .training-actions-upgrade {
+        margin-top: 10px;
+        gap: 10px;
+    }
+
+    .training-upgrade,
+    .training-strengthen,
+    .training-evolution {
+        min-height: 0;
+        padding: 8px;
+        gap: 4px;
+        grid-template-rows: auto auto auto 1fr auto;
+    }
+
+    .training-actions-upgrade button {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   育成画面：1画面に収めるレイアウト
+======================================== */
+
+#trainingScreen {
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(8px, 2vh, 20px);
+    overflow: hidden;
+}
+
+.training-container {
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+}
+
+/* ヘッダー */
+.training-header {
+    margin-bottom: 0;
+    padding: 8px;
+}
+
+.training-header h1 {
+    margin: 4px 0;
+    font-size: clamp(18px, 3vh, 28px);
+}
+
+.training-header p {
+    margin: 4px 0;
+}
+
+/* メインレイアウト */
+.training-main {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 10px;
+    padding: clamp(8px, 2vh, 18px);
+}
+
+/* 所持コイン・強化素材 */
+.training-list-header {
+    margin-bottom: 0;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* キャラクター一覧のみスクロール */
+.training-character-list {
+    min-height: 0;
+    max-height: none;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: min-content;
+    align-content: start;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* キャラクターカード */
+.training-character-card {
+    min-width: 0;
+    padding: 6px;
+    gap: 4px;
+}
+
+.training-character-card img {
+    width: clamp(35px, 8vh, 65px);
+    height: clamp(35px, 8vh, 65px);
+}
+
+
+/* メッセージ */
+.training-message {
+    min-height: 16px;
+    font-size: 12px;
+}
+
+/* ホームに戻るボタン */
+#trainingBackBtn {
+    padding: 10px 24px;
+}
+
+/* 高さが小さい画面への対応 */
+@media (max-height: 600px) {
+
+    .training-container,
+    .training-main {
+        gap: 6px;
+    }
+
+    .training-subtitle {
+        display: none;
+    }
+
+    .training-list-header h2 {
+        font-size: 16px;
+    }
+
+    .training-main .training-coin-display {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .training-main .training-coin-display strong {
+        font-size: 14px;
+    }
+
+    .training-main .material-item {
+        min-width: 0;
+        padding: 6px 8px;
+    }
+}
 
 /* ========================================
    戦闘画面：全体レイアウト
@@ -1964,10 +2701,6 @@ button {
 
     border: 4px solid #fff;
     border-radius: 16px;
-    /* background: linear-gradient(#bde7fa 0%,
-            #e7f8ff 75%,
-            #d1edc3 75%,
-            #d1edc3 100%); */
     box-shadow: 0 8px 25px #24374d15;
     background-color: #bde7fa;
     background-size: 100% 100%;
@@ -2118,9 +2851,6 @@ button {
 }
 
 /* 敵キャラクター */
-.character.enemy {
-    transform: scaleX(-1);
-}
 
 /* キャラクター画像 */
 .character img {
@@ -2846,6 +3576,22 @@ button {
     text-align: center;
 }
 
+/* ガチャ結果のレアリティ別背景色 */
+.gacha-result-card.rarity-R {
+    background: #eaf4ff;
+    border-color: #a8cdef;
+}
+
+.gacha-result-card.rarity-SR {
+    background: #f3eaff;
+    border-color: #cbb0e8;
+}
+
+.gacha-result-card.rarity-SSR {
+    background: #fff7d6;
+    border-color: #e6cc75;
+}
+
 /* ホームに戻る */
 
 .gacha-actions {
@@ -2879,6 +3625,57 @@ button {
     font-size: 18px;
 }
 
+/* ガチャ獲得素材 */
+.gacha-material-area {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px dashed #e1ecf4;
+}
+
+.gacha-material-area h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #34495e;
+}
+
+.gacha-material-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gacha-material-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 90px;
+    padding: 6px 12px;
+    border: 2px solid #e1ecf4;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.gacha-material-card img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+
+.gacha-material-rarity {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.gacha-material-count {
+    font-size: 15px;
+    font-weight: bold;
+    color: #34495e;
+}
+
 /* レスポンシブ */
 
 @media (max-width: 600px) {
@@ -2902,6 +3699,158 @@ button {
     .gacha-result-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+/* ガチャ結果のヘッダー */
+.gacha-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.gacha-result-header h3 {
+    margin: 0;
+}
+
+/* 排出率テキストボタン */
+.gacha-rate-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #3978b5;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.gacha-rate-btn:hover {
+    color: #245481;
+}
+
+/* ガチャ排出率ポップアップ */
+.gacha-rate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.gacha-rate-modal {
+    width: 100%;
+    max-width: 360px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 24px;
+    border-radius: 18px;
+    background: #fffdf7;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.gacha-rate-modal h2 {
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e1ecf4;
+    color: #34495e;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* 排出率一覧 */
+.gacha-rate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gacha-rate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* レアリティ別の色 */
+.gacha-rate-row.rarity-N {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.gacha-rate-row.rarity-R {
+    background: #eaf4ff;
+    color: #3978b5;
+}
+
+.gacha-rate-row.rarity-SR {
+    background: #f3eaff;
+    color: #8054b3;
+}
+
+.gacha-rate-row.rarity-SSR {
+    background: #fff7d6;
+    color: #a67c00;
+}
+
+/* 注意事項 */
+.gacha-rate-description {
+    margin: 16px 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 閉じるボタン */
+#gachaRateCloseBtn {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #b8d2e3;
+    border-radius: 10px;
+    background: #eaf4ff;
+    color: #455468;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#gachaRateCloseBtn:hover {
+    background: #dceeff;
+}
+
+/* =========================
+   ガチャ演出
+========================= */
+.gacha-animation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.gacha-animation-container {
+    width: 100%;
+    max-width: 960px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+#gachaAnimationVideo {
+    display: block;
+    width: 100%;
+    max-height: 90dvh;
+    object-fit: contain;
 }
 
 /* ========================================
@@ -2980,37 +3929,253 @@ button {
     filter: brightness(1.1);
 }
 
+
+/* ========================================
+   編成画面：1画面に収めるレイアウト
+======================================== */
+
+#partyScreen {
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(8px, 2vh, 20px);
+    overflow: hidden;
+}
+
+.party-container {
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+}
+
+/* ヘッダー */
+.party-header {
+    margin-bottom: 0;
+    padding: 8px;
+}
+
+.party-header h1 {
+    margin: 4px 0;
+    font-size: clamp(18px, 3vh, 28px);
+}
+
+.party-header p {
+    margin: 4px 0;
+}
+
+/* メインレイアウト */
+.party-main {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+}
+
+/* 各セクション */
+.party-section {
+    min-height: 0;
+    padding: clamp(8px, 2vh, 18px);
+}
+
+.party-section-header {
+    margin-bottom: 10px;
+}
+
+/* 編成枠 */
+.party-slot {
+    min-height: clamp(50px, 10vh, 80px);
+    padding: 6px;
+    gap: 2px;
+}
+
+.party-slot img {
+    width: clamp(30px, 6vh, 50px);
+    height: clamp(30px, 6vh, 50px);
+}
+
+/* 編成の説明文 */
+.party-help {
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+/* メッセージ */
+.party-message {
+    min-height: 16px;
+    margin: 2px 0 0;
+    padding: 0;
+}
+
+/* 所持キャラクターのセクション */
+.party-main>.party-section:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 現在の編成セクション */
+.party-main>.party-section:first-child {
+    padding: 8px 14px;
+}
+
+/* 操作ボタン */
+.party-actions {
+    flex-direction: row;
+    gap: 10px;
+}
+
+.party-save-btn,
+.party-back-btn {
+    width: auto;
+    min-width: 0;
+    flex: 1;
+    max-width: 240px;
+    padding: 10px 16px;
+}
+
+/* 高さが小さい画面への対応 */
+@media (max-height: 600px) {
+
+    .party-container,
+    .party-main {
+        gap: 6px;
+    }
+
+    .party-subtitle {
+        display: none;
+    }
+
+    .party-section {
+        padding: 8px;
+    }
+
+    .party-section-header {
+        margin-bottom: 6px;
+    }
+
+    .party-section-header h2 {
+        font-size: 16px;
+    }
+
+    .party-help {
+        font-size: 11px;
+    }
+
+    .party-slot {
+        min-height: 50px;
+    }
+}
+
+/* 所持キャラクターの画像 */
+
+/* 所持キャラクター一覧のみスクロール */
+.owned-character-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: min-content;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
+    overscroll-behavior: contain;
+}
+
+/* 所持キャラクターカードの配置変更 */
+.owned-character-card {
+    display: grid;
+    grid-template-columns: 40px auto;
+    grid-template-rows: auto auto auto;
+
+    justify-content: center;
+    align-content: center;
+    justify-items: center;
+    align-items: center;
+
+    gap: 2px 6px;
+    padding: 6px;
+    min-height: 70px;
+}
+
+/* 情報の親要素をレイアウトから外す */
+.owned-character-info {
+    display: contents;
+}
+
+/* キャラクター名：上段全体 */
+.owned-character-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* キャラクター画像：左側 */
+.owned-character-card img {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* ステータス：右側 */
+.owned-character-level {
+    grid-column: 2;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
 /* ========================================================================
-   ▼▼▼ スマホ対応（ここから下はスマホ対応のために追加した部分） ▼▼▼
-   ・PCでの表示は変わらないように、ほとんどをメディアクエリの中に書いています
+   ▼▼▼ スマホ対応（ここから下はスマホ・タブレット用に追加した部分） ▼▼▼
+   ・指で操作する端末のときだけ、mobileSupport.js が <html> に is-touch クラスを付けます
+   ・ここにある指定は、すべて html.is-touch の中だけで効くので、PCの見た目は変わりません
    ・ゲームの処理（座標・当たり判定など）には一切影響しません
 ======================================================================== */
 
 /* ----------------------------------------
-   戦闘画面を常に画面の中央に表示する
-   ※PCでは今までどおり中央、スマホでは右にずれてはみ出していたのを修正
-   ※hidden属性を壊さないように :not([hidden]) を付けています
+   共通：タッチ操作の調整
+   ・ダブルタップでの拡大を防ぐ
+   ・タップしたときの青い枠を消す
+   ・長押しで文字選択や画像保存メニューが出ないようにする
 ---------------------------------------- */
-#battleScreen:not([hidden]) {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+html.is-touch {
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
-#battleScreen .game-container {
-    flex: 0 0 auto;
+html.is-touch body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+}
+
+html.is-touch button,
+html.is-touch img,
+html.is-touch #battleScreen,
+html.is-touch #battleScreen * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html.is-touch img {
+    -webkit-user-drag: none;
 }
 
 /* ----------------------------------------
-   縦向きのときの「横向きにしてね」表示
-   ※普段は非表示。タッチ端末を縦に持ったときだけ表示されます
+   共通：縦向きのときの「横向きにしてね」表示
 ---------------------------------------- */
 .rotate-notice {
     display: none;
 }
 
-@media (orientation: portrait) and (hover: none) and (pointer: coarse) {
-    .rotate-notice {
+@media (orientation: portrait) {
+    html.is-touch .rotate-notice {
         position: fixed;
         inset: 0;
         z-index: 10000;
@@ -3025,25 +4190,25 @@ button {
         text-align: center;
     }
 
-    .rotate-notice-icon {
+    html.is-touch .rotate-notice-icon {
         font-size: 64px;
         animation: rotate-notice-turn 2s ease-in-out infinite;
     }
 
-    .rotate-notice-title {
+    html.is-touch .rotate-notice-title {
         margin: 0;
         font-size: 20px;
         font-weight: bold;
     }
 
-    .rotate-notice-text {
+    html.is-touch .rotate-notice-text {
         margin: 0;
         font-size: 14px;
         color: #7a6650;
     }
 
     /* 縦向きの間は後ろの画面をスクロールさせない */
-    body {
+    html.is-touch body {
         overflow: hidden;
     }
 }
@@ -3064,107 +4229,588 @@ button {
     }
 }
 
-/* ----------------------------------------
-   タッチ操作の調整（タッチ端末だけ）
-   ・ダブルタップでの拡大を防ぐ
-   ・タップしたときの青い枠を消す
-   ・長押しで文字選択や画像保存メニューが出ないようにする
----------------------------------------- */
-@media (hover: none) and (pointer: coarse) {
-    html {
-        touch-action: manipulation;
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-    }
-
-    body {
-        -webkit-tap-highlight-color: transparent;
-        overscroll-behavior: none;
-    }
-
-    button,
-    img {
-        -webkit-user-select: none;
-        user-select: none;
-        -webkit-touch-callout: none;
-    }
-
-    img {
-        -webkit-user-drag: none;
-    }
-
-    #battleScreen,
-    #battleScreen * {
-        -webkit-user-select: none;
-        user-select: none;
-        -webkit-touch-callout: none;
-    }
+/* ========================================
+   戦闘画面（スマホ・タブレット）
+   ・フィールドを画面いっぱいに拡大し、ボタンはフィールドの外の下のバーに大きく並べる
+   ・フィールド自体の大きさ（1200 × 563）はPCと同じで、それを拡大・縮小して表示している
+======================================== */
+html.is-touch #battleScreen {
+    --m-btn: clamp(52px, 16vh, 76px);
+    padding: 0;
+    background: #eef4fb;
 }
 
-/* ----------------------------------------
-   スマホを横向きにしたとき（画面の高さが低いとき）の各画面の調整
-   ※PCのブラウザでは通常この条件にならないので、PCの見た目は変わりません
----------------------------------------- */
+html.is-touch #battleScreen:not([hidden]) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+}
+
+/* フィールドを置く場所 */
+html.is-touch .m-battle-stage {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* フィールド（PCと同じ大きさのまま、真ん中を基準に拡大・縮小する） */
+html.is-touch #battleScreen .game-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1200px;
+    height: 563px;
+    margin: -281.5px 0 0 -600px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+    transform-origin: 50% 50%;
+}
+
+/* タイトルとフッターはスマホでは表示しない（リタイアボタンは右上に移動済み） */
+html.is-touch #battleScreen .game-header,
+html.is-touch #battleScreen .game-footer {
+    display: none;
+}
+
+/* 左上・右上の情報欄 */
+html.is-touch .m-hud {
+    position: absolute;
+    top: 6px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+html.is-touch .m-hud-left {
+    left: 6px;
+    align-items: flex-start;
+}
+
+html.is-touch .m-hud-right {
+    right: 6px;
+    align-items: flex-end;
+}
+
+html.is-touch .m-hud .player-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+html.is-touch .m-hud .info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 104px;
+    padding: 4px 10px;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+html.is-touch .m-hud .info-box > span {
+    color: #718298;
+    font-size: 11px;
+}
+
+html.is-touch .m-hud .info-box strong {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+html.is-touch .m-hud .enemy-info-box {
+    margin-left: 0;
+}
+
+html.is-touch .m-hud .restart-btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* メッセージはフィールドの上に重ねて表示（タップの邪魔にならないようにする） */
+html.is-touch .m-battle-stage .message-area {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    z-index: 25;
+    max-width: calc(100% - 260px);
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+html.is-touch .m-battle-stage .message-area p {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 画面下の操作ボタンのバー */
+html.is-touch .m-battle-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px 6px;
+    background: #f4e7cf;
+    border-top: 2px solid #e2cfa9;
+}
+
+html.is-touch .m-battle-bar .upgrade-panel,
+html.is-touch .m-battle-bar .control-panel {
+    position: static;
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    transform: none;
+}
+
+html.is-touch .m-battle-bar-right {
+    display: flex;
+    gap: 6px;
+}
+
+html.is-touch .m-battle-bar .unit-btn {
+    width: var(--m-btn);
+    height: var(--m-btn);
+    padding: 3px;
+    border-radius: 12px;
+}
+
+html.is-touch .m-battle-bar .unit-icon {
+    font-size: calc(var(--m-btn) * 0.42);
+}
+
+html.is-touch .m-battle-bar .control-panel .unit-icon img {
+    width: calc(var(--m-btn) * 0.6);
+    height: calc(var(--m-btn) * 0.6);
+}
+
+html.is-touch .m-battle-bar .unit-cost,
+html.is-touch .m-battle-bar .unit-cost.unit-text-gold {
+    font-size: 12px;
+    line-height: 1.15;
+}
+
+html.is-touch .m-battle-bar #upgradeCost {
+    font-size: 11px;
+}
+
+html.is-touch .m-battle-bar .game-speed-btn,
+html.is-touch .m-battle-bar .auto-btn {
+    position: static;
+    width: calc(var(--m-btn) * 1.25);
+    height: var(--m-btn);
+    font-size: 15px;
+}
+
+/* 勝敗のポップアップ（縮小しない画面全体の上に表示） */
+html.is-touch #battleScreen > .result-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+/* ========================================
+   メニュー系の画面（スマホを横向きにしたとき）
+   ・画面の高さが低いので、見出しなどの余白を詰めて、画面いっぱいに収まるようにする
+   ・ボタンは指で押しやすいように、高さ44px以上を目安に大きくする
+   ※タブレットなど高さに余裕がある端末では、PCと同じレイアウトのまま
+======================================== */
 @media (orientation: landscape) and (max-height: 540px) {
 
-    /* 各画面の中身をまとめて縮小して、1画面に収まりやすくする */
-    .title-screen .menu-card,
-    .stage-screen .menu-card,
-    .home-container,
-    .party-container,
-    .training-container,
-    .gacha-container,
-    .training-modal,
-    .auto-setting-modal,
-    .unlock-popup {
-        zoom: 0.62;
+    /* ---------- タイトル画面 ---------- */
+    html.is-touch #titleScreen .menu-card {
+        width: min(92vw, 640px);
+        padding: 22px 28px;
     }
 
-    /* ホーム画面：大きなわんこアイコンを省略し、メニューを横一列に並べる */
-    .home-header {
-        padding: 16px 24px 18px;
+    /* ---------- ホーム画面 ---------- */
+    html.is-touch #homeScreen {
+        padding: 8px 10px;
     }
 
-    .home-hero {
-        padding-top: 8px;
+    html.is-touch .home-container {
+        width: 100%;
+        max-height: none;
+        gap: 6px;
     }
 
-    .home-hero-icon {
+    html.is-touch .home-header {
+        padding: 6px 12px;
+    }
+
+    html.is-touch .home-hero p {
+        margin-bottom: 2px;
+        padding: 6px 20px;
+        font-size: 15px;
+    }
+
+    html.is-touch .home-main {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    html.is-touch .home-menu {
+        gap: 6px;
+    }
+
+    html.is-touch #homeStageBtn {
+        height: 52px;
+    }
+
+    html.is-touch .home-menu-btn {
+        height: 52px;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    html.is-touch .home-menu-icon {
+        font-size: 24px;
+    }
+
+    html.is-touch .home-menu-btn strong {
+        font-size: 15px;
+    }
+
+    html.is-touch .home-back-btn {
+        min-height: 40px;
+    }
+
+    /* ---------- ステージ選択画面 ---------- */
+    html.is-touch #stageScreen .menu-card {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    html.is-touch #stageScreen .menu-description {
         display: none;
     }
 
-    .home-main {
-        padding: 20px 28px;
+    html.is-touch #stageScreen .secondary-btn {
+        min-height: 44px;
     }
 
-    .home-heading {
-        margin-bottom: 14px;
+    /* ---------- キャラクター編成画面 ---------- */
+    html.is-touch #partyScreen {
+        padding: 6px 10px;
     }
 
-    .home-menu {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+    html.is-touch .party-container {
+        max-width: none;
+        gap: 6px;
     }
 
-    .home-menu-btn {
-        min-height: 150px;
+    html.is-touch .party-header {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 14px;
+        padding: 4px 12px;
     }
 
-    /* ポップアップ：画面に収まらないときは、背景ごとスクロールして全部見られるようにする */
-    .training-overlay,
-    .auto-setting-overlay {
-        align-items: flex-start;
+    html.is-touch .party-header h1 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    html.is-touch .party-header p {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    html.is-touch .party-main {
+        gap: 6px;
+    }
+
+    html.is-touch .party-main > .party-section:first-child {
+        padding: 6px 10px;
+    }
+
+    html.is-touch .party-section-header {
+        margin-bottom: 4px;
+    }
+
+    html.is-touch .party-slot {
+        min-height: 58px;
+        padding: 4px;
+    }
+
+    html.is-touch .party-slot img {
+        width: 34px;
+        height: 34px;
+    }
+
+    html.is-touch .party-help {
+        display: none;
+    }
+
+    html.is-touch .party-save-btn,
+    html.is-touch .party-back-btn {
+        min-height: 44px;
+        padding: 8px 16px;
+    }
+
+    /* ---------- キャラクター育成画面 ---------- */
+    html.is-touch #trainingScreen {
+        padding: 6px 10px;
+    }
+
+    html.is-touch .training-container {
+        max-width: none;
+        gap: 6px;
+    }
+
+    html.is-touch .training-header {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 14px;
+        padding: 4px 12px;
+    }
+
+    html.is-touch .training-header h1 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    html.is-touch .training-header p {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    html.is-touch .training-main {
+        padding: 8px 10px;
+    }
+
+    html.is-touch #trainingBackBtn {
+        min-height: 44px;
+        padding: 8px 24px;
+    }
+
+    /* ---------- 育成ポップアップ（左：キャラとステータス / 右：レベルアップ・強化・進化） ---------- */
+    html.is-touch .training-overlay {
+        padding: 6px;
+    }
+
+    html.is-touch .training-modal {
+        max-width: none;
+        max-height: calc(100dvh - 12px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 6px 10px;
+        padding: 8px 12px;
+        overflow: hidden;
+    }
+
+    html.is-touch .training-modal-header {
+        grid-column: 1 / -1;
+    }
+
+    html.is-touch .training-modal-header h2 {
+        font-size: 17px;
+    }
+
+    html.is-touch .training-modal-body {
+        min-height: 0;
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 8px;
         overflow-y: auto;
     }
 
-    .training-modal,
-    .auto-setting-modal {
-        max-height: none;
-        margin: auto 0;
+    html.is-touch .training-character-preview {
+        gap: 4px;
+        padding: 8px;
     }
 
-    /* 戦闘画面の情報欄（拠点HP・所持金）の幅をPCと同じにして、数字が折り返さないようにする
-       ※戦闘画面は1200pxの画面を縮小して表示しているので、PCと同じ幅で問題ありません */
-    .battle-field .info-box {
-        width: 145px;
+    html.is-touch .training-character-preview img {
+        width: 70px;
+        height: 70px;
+    }
+
+    html.is-touch .training-modal-body .training-stats {
+        gap: 5px;
+    }
+
+    html.is-touch .training-stat {
+        gap: 0;
+        padding: 4px 6px;
+    }
+
+    html.is-touch .training-modal .training-actions-upgrade {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        margin-top: 0;
+        overflow-y: auto;
+    }
+
+    /* 各エリアは「左：説明 / 右：ボタン」の横並びにして、縦の長さを短くする */
+    html.is-touch .training-upgrade,
+    html.is-touch .training-strengthen,
+    html.is-touch .training-evolution {
+        height: auto;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) minmax(90px, 38%);
+        grid-template-rows: auto;
+        column-gap: 8px;
+        row-gap: 0;
+        padding: 6px 10px;
+    }
+
+    html.is-touch .training-upgrade > :not(button),
+    html.is-touch .training-strengthen > :not(button),
+    html.is-touch .training-evolution > :not(button) {
+        grid-column: 1;
+    }
+
+    html.is-touch .training-upgrade > button,
+    html.is-touch .training-strengthen > button,
+    html.is-touch .training-evolution > button {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    html.is-touch .training-upgrade p,
+    html.is-touch .training-strengthen p,
+    html.is-touch .training-evolution p {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    html.is-touch .training-upgrade strong,
+    html.is-touch .training-strengthen strong,
+    html.is-touch .training-evolution strong {
+        font-size: 17px;
+    }
+
+    html.is-touch #trainingUpgradeBtn,
+    html.is-touch #trainingStrengthenBtn,
+    html.is-touch #trainingEvolutionBtn {
+        min-height: 40px;
+        padding: 8px;
+    }
+
+    /* ---------- ガチャ画面（左：ガチャを引く / 右：結果） ---------- */
+    html.is-touch .gacha-screen {
+        height: 100dvh;
+        padding: 6px 10px;
+        align-items: stretch;
+    }
+
+    html.is-touch .gacha-container {
+        max-width: none;
+        height: 100%;
+    }
+
+    html.is-touch .gacha-main {
+        height: 100%;
+        gap: 6px;
+    }
+
+    html.is-touch .gacha-section {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 10px 14px;
+    }
+
+    html.is-touch .gacha-section > *:not(.gacha-result-area) {
+        grid-column: 1;
+    }
+
+    html.is-touch .gacha-section-header {
+        margin-bottom: 6px;
+    }
+
+    html.is-touch .gacha-banner {
+        min-height: 0;
+        padding: 6px;
+    }
+
+    html.is-touch .gacha-banner-icon {
+        font-size: 34px;
+    }
+
+    html.is-touch .gacha-buttons button {
+        min-height: 52px;
+    }
+
+    html.is-touch .gacha-result-area {
+        grid-column: 2;
+        grid-row: 1 / -1;
+        min-height: 0;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+        overflow-y: auto;
+    }
+
+    html.is-touch #gachaBackBtn {
+        min-height: 44px;
+    }
+
+    /* ---------- ポップアップ共通：画面からはみ出さないようにする ---------- */
+    html.is-touch .gacha-rate-modal,
+    html.is-touch .auto-setting-modal,
+    html.is-touch .home-setting-modal,
+    html.is-touch .unlock-popup {
+        max-height: calc(100dvh - 16px);
+        overflow-y: auto;
+    }
+
+    html.is-touch .gacha-rate-overlay {
+        padding: 8px;
+    }
+
+    html.is-touch .gacha-rate-modal {
+        padding: 12px 18px;
+    }
+
+    html.is-touch .gacha-rate-modal h2 {
+        margin: 0 0 6px;
+        font-size: 17px;
+    }
+
+    html.is-touch .gacha-rate-list {
+        gap: 4px;
+    }
+
+    html.is-touch .gacha-rate-row {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    html.is-touch .gacha-rate-description {
+        margin: 6px 0;
+    }
+
+    html.is-touch #gachaRateCloseBtn {
+        min-height: 40px;
+    }
+
+    html.is-touch .unlock-icon {
+        margin: 4px 0;
+        font-size: 40px;
+    }
+
+    html.is-touch #unlockMessage {
+        margin: 6px 0 12px;
     }
 }

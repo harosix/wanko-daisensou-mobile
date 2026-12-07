@@ -64,72 +64,255 @@
     </section>
 
     <!-- =====================
-         ホーム画面
+     ホーム画面
     ====================== -->
     <section id="homeScreen" class="home-screen" hidden>
         <div class="home-container">
 
+            <!-- ヘッダー -->
             <header class="home-header">
-                <div class="home-top">
-                    <span class="home-logo">🐾 WANKO BATTLE</span>
 
-                    <div class="home-currency">
-                        <span class="home-coin">
-                            🪙 ゴールド：<span id="homeCoins">0</span>
-                        </span>
+                <h1 class="home-logo">🐾 わんこ大戦争</h1>
 
-                        <div class="home-ticket">
-                            🎟️ チケット：<span id="homeTickets">0</span> 枚
-                        </div>
-                    </div>
-                </div>
+                <div class="home-currency">
 
-                <div class="home-hero">
-                    <span class="home-hero-icon">🐶</span>
-                    <h1>わんこ大戦争</h1>
-                    <p>わんこ軍団、出撃準備！</p>
-                </div>
-            </header>
+                    <span class="home-coin">
+                        🪙 <span id="homeCoins">0</span> G
+                    </span>
 
-            <main class="home-main">
-                <h2 class="home-heading">メニューを選ぼう！</h2>
+                    <span class="home-ticket">
+                        🎟️ <span id="homeTickets">0</span> 枚
+                    </span>
 
-                <div class="home-menu">
-                    <button id="homeStageBtn" class="home-menu-btn stage-menu" type="button">
-                        <span class="home-menu-icon">⚔️</span>
-                        <strong>ステージ選択</strong>
-                        <small>冒険に出発！</small>
+                    <button id="homeSettingBtn" class="home-setting-btn" type="button" aria-label="設定">
+                        ⚙️
                     </button>
 
+                </div>
+
+            </header>
+
+            <!-- 背景を見せるスペース -->
+            <div class="home-hero">
+                <p>わんこ軍団、出撃準備！</p>
+            </div>
+
+            <!-- メインメニュー -->
+            <main class="home-main">
+
+                <!-- ステージ選択 -->
+                <button id="homeStageBtn" class="home-menu-btn stage-menu" type="button">
+
+                    <span class="home-menu-icon">⚔️</span>
+                    <strong>冒険に出る</strong>
+                    <small>ステージ選択</small>
+
+                </button>
+
+                <!-- その他のメニュー -->
+                <div class="home-menu">
+
                     <button id="homePartyBtn" class="home-menu-btn party-menu" type="button">
+
                         <span class="home-menu-icon">🐾</span>
                         <strong>キャラ編成</strong>
-                        <small>パーティを編成してみよう！</small>
+
                     </button>
 
                     <button id="homeTrainingBtn" class="home-menu-btn training-menu" type="button">
+
                         <span class="home-menu-icon">⭐</span>
                         <strong>キャラ育成</strong>
-                        <small>手に入れたキャラを強化しよう！</small>
+
                     </button>
 
                     <button id="homeGachaBtn" class="home-menu-btn gacha-menu" type="button">
+
                         <span class="home-menu-icon">🎁</span>
                         <strong>ガチャ</strong>
-                        <small>新たな仲間を手に入れよう！</small>
+
                     </button>
+
+                    <button id="homeCastleBtn" class="home-menu-btn castle-menu" type="button" disabled>
+
+                        <span class="home-menu-icon">🏰</span>
+                        <strong>砦強化</strong>
+                        <small>準備中</small>
+
+                    </button>
+
+                    <button id="homeShopBtn" class="home-menu-btn shop-menu" type="button" disabled>
+
+                        <span class="home-menu-icon">🛒</span>
+                        <strong>ショップ</strong>
+                        <small>準備中</small>
+
+                    </button>
+
+                    <button id="homeBookBtn" class="home-menu-btn book-menu" type="button" disabled>
+
+                        <span class="home-menu-icon">📖</span>
+                        <strong>図鑑</strong>
+                        <small>準備中</small>
+
+                    </button>
+
                 </div>
 
                 <button id="homeBackBtn" class="home-back-btn" type="button">
+
                     ← タイトルに戻る
+
                 </button>
+
             </main>
 
-            <footer class="home-footer">
-                WANKO BATTLE
-            </footer>
+        </div>
+
+        <!-- 設定ポップアップ -->
+        <div id="homeSettingOverlay" class="home-setting-overlay" hidden>
+
+            <div class="home-setting-modal" role="dialog" aria-modal="true" aria-labelledby="homeSettingTitle">
+                <!-- ヘッダー -->
+                <div class="home-setting-header">
+                    <h2 id="homeSettingTitle">⚙️ 設定</h2>
+                </div>
+
+                <!-- 設定項目 -->
+                <div class="home-setting-body">
+
+                    <!-- BGM設定 -->
+                    <div class="home-setting-item">
+
+                        <div class="home-setting-row">
+                            <strong>🎵 BGM</strong>
+
+                            <div class="home-setting-toggle">
+                                <button id="bgmOnBtn" class="is-active" type="button">
+                                    ON
+                                </button>
+
+                                <button id="bgmOffBtn" type="button">
+                                    OFF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- BGM音量 -->
+                        <!-- <div class="home-setting-volume">
+
+                            <div class="home-setting-row">
+                                <label for="bgmVolume">BGM音量</label>
+                                <strong id="bgmVolumeValue">30%</strong>
+                            </div>
+
+                            <input id="bgmVolume" type="range" min="0" max="100" step="1" value="30">
+
+                        </div> -->
+
+                    </div>
+
+                    <!-- SE設定：今後実装 -->
+                    <div class="home-setting-item setting-disabled">
+
+                        <div class="home-setting-row">
+                            <strong>🔊 SE</strong>
+                            <span>準備中</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="home-setting-description">
+                    設定は自動的に保存されます
+                </p>
+
+                <!-- 閉じるボタン -->
+                <div class="home-setting-actions">
+                    <button id="homeSettingBackBtn" type="button">
+                        閉じる
+                    </button>
+                </div>
+
+            </div>
 
         </div>
+
+    </section>
+
+    <!-- =====================
+     冒険モード選択画面
+    ====================== -->
+    <section id="adventureScreen" class="adventure-screen" hidden>
+
+        <div class="adventure-container">
+
+            <!-- ヘッダー -->
+            <header class="adventure-header">
+
+                <h1>⚔️ 冒険先を選択</h1>
+
+                <div class="adventure-header-actions">
+
+                    <button id="autoSettingBtn" class="auto-setting-btn" type="button">
+                        ⚙ オート設定
+                    </button>
+
+                    <button id="adventureBackBtn" class="adventure-back-btn" type="button">
+                        ← ホームに戻る
+                    </button>
+
+                </div>
+            </header>
+
+            <!-- 冒険モード一覧 -->
+            <div class="adventure-menu">
+
+                <!-- 前編 -->
+                <button id="adventureFirstBtn" class="adventure-btn adventure-first" type="button">
+
+                    <div class="adventure-info">
+                        <strong>冒険・前編</strong>
+                        <span>ステージ1〜15</span>
+                    </div>
+
+                </button>
+
+                <!-- 後編 -->
+                <button id="adventureSecondBtn" class="adventure-btn adventure-second" type="button" disabled>
+
+                    <div class="adventure-info">
+                        <strong>冒険・後編</strong>
+                        <span>準備中</span>
+                    </div>
+
+                </button>
+
+                <!-- 特殊ダンジョン -->
+                <button id="adventureDungeonBtn" class="adventure-btn adventure-dungeon" type="button" disabled>
+
+                    <div class="adventure-info">
+                        <strong>特殊ダンジョン</strong>
+                        <span>準備中</span>
+                    </div>
+
+                </button>
+
+                <!-- 防衛戦 -->
+                <button id="adventureDefenseBtn" class="adventure-btn adventure-defense" type="button" disabled>
+
+                    <div class="adventure-info">
+                        <strong>防衛戦</strong>
+                        <span>準備中</span>
+                    </div>
+
+                </button>
+
+            </div>
+
+        </div>
+
     </section>
 
     <!-- =====================
@@ -190,9 +373,16 @@
                 <section class="party-section">
                     <div class="party-section-header">
                         <h2>所持キャラクター</h2>
-                        <span class="party-owned-count">
-                            所持数：<span id="ownedCount">0</span>
-                        </span>
+
+                        <div class="party-owned-controls">
+                            <button id="partySortBtn" class="party-sort-btn" type="button">
+                                ⇅ 並び替え
+                            </button>
+
+                            <span class="party-owned-count">
+                                所持数：<span id="ownedCount">0</span>
+                            </span>
+                        </div>
                     </div>
 
                     <div id="ownedCharacterList" class="owned-character-list"></div>
@@ -228,6 +418,7 @@
 
                 <div class="training-list-header">
                     <h2>所持キャラクター</h2>
+
                     <div class="training-coin-display">
                         <span>所持コイン</span>
                         <strong>🪙 <span id="trainingCoins">0</span></strong>
@@ -235,22 +426,30 @@
 
                     <div class="training-materials">
                         <div class="material-item">
-                            <span>N石</span>
-                            <strong id="trainingMaterialN">0</strong>
+                            <img src="./images/materials/stoneN.webp" alt="N石">
+                            <strong><span id="trainingMaterialN">0</span>個</strong>
                         </div>
+
                         <div class="material-item">
-                            <span>R石</span>
-                            <strong id="trainingMaterialR">0</strong>
+                            <img src="./images/materials/stoneR.webp" alt="R石">
+                            <strong><span id="trainingMaterialR">0</span>個</strong>
                         </div>
+
                         <div class="material-item">
-                            <span>SR石</span>
-                            <strong id="trainingMaterialSR">0</strong>
+                            <img src="./images/materials/stoneSR.webp" alt="SR石">
+                            <strong><span id="trainingMaterialSR">0</span>個</strong>
                         </div>
+
                         <div class="material-item">
-                            <span>SSR石</span>
-                            <strong id="trainingMaterialSSR">0</strong>
+                            <img src="./images/materials/stoneSSR.webp" alt="SSR石">
+                            <strong><span id="trainingMaterialSSR">0</span>個</strong>
                         </div>
                     </div>
+
+                    <!-- 並び替えボタン追加 -->
+                    <button id="trainingSortBtn" class="party-sort-btn" type="button">
+                        ⇅ 並び替え
+                    </button>
 
                 </div>
 
@@ -281,10 +480,22 @@
                         </div>
 
                         <div class="training-popup-materials">
-                            <span>N石：<strong id="popupMaterialN">0</strong></span>
-                            <span>R石：<strong id="popupMaterialR">0</strong></span>
-                            <span>SR石：<strong id="popupMaterialSR">0</strong></span>
-                            <span>SSR石：<strong id="popupMaterialSSR">0</strong></span>
+                            <span>
+                                <img src="./images/materials/stoneN.webp" alt="N石">
+                                <strong id="popupMaterialN">0</strong><span>個</span>
+                            </span>
+                            <span>
+                                <img src="./images/materials/stoneR.webp" alt="R石">
+                                <strong id="popupMaterialR">0</strong><span>個</span>
+                            </span>
+                            <span>
+                                <img src="./images/materials/stoneSR.webp" alt="SR石">
+                                <strong id="popupMaterialSR">0</strong><span>個</span>
+                            </span>
+                            <span>
+                                <img src="./images/materials/stoneSSR.webp" alt="SSR石">
+                                <strong id="popupMaterialSSR">0</strong><span>個</span>
+                            </span>
                         </div>
 
                         <button id="trainingCloseBtn" class="training-close-btn" type="button">
@@ -353,7 +564,10 @@
                     <!-- 強化 -->
                     <div class="training-strengthen">
                         <p>強化素材</p>
-                        <strong>💎<span id="trainingStrengthenCost">---</span></strong>
+                        <strong>
+                            <img id="trainingStrengthenImage" src="./images/materials/stoneN.webp" alt="強化石">
+                            <span id="trainingStrengthenCost">---</span>
+                        </strong>
                         <p id="trainingStrengthenText">強化しよう！</p>
                         <button id="trainingStrengthenBtn" type="button" disabled>
                             強化
@@ -409,7 +623,7 @@
                             <small>🎟️ 1枚</small>
                         </button>
 
-                        <button id="gachaTenBtn" type="button" disabled>
+                        <button id="gachaTenBtn" type="button">
                             10連ガチャ
                             <small>🎟️ 10枚</small>
                         </button>
@@ -420,12 +634,26 @@
 
                     <!-- ガチャ結果 -->
                     <div class="gacha-result-area">
-                        <h3>🎉 ガチャ結果</h3>
+                        <div class="gacha-result-header">
+                            <h3>🎉 ガチャ結果</h3>
+                            <button id="gachaRateBtn" class="gacha-rate-btn">
+                                排出率について ⓘ
+                            </button>
+                        </div>
 
+                        <!-- ガチャ結果表示欄 -->
                         <div id="gachaResultList" class="gacha-result-list">
                             <p class="gacha-empty">
                                 ガチャを引くと結果が表示されます
                             </p>
+                        </div>
+
+                        <!-- 獲得素材表示欄 -->
+                        <div id="gachaMaterialArea" class="gacha-material-area" hidden>
+                            <h3>獲得素材</h3>
+
+                            <div id="gachaMaterialList" class="gacha-material-list">
+                            </div>
                         </div>
                     </div>
 
@@ -437,10 +665,44 @@
                         ホームに戻る
                     </button>
                 </div>
-
             </main>
+        </div>
+
+        <!-- ガチャ演出ポップアップ -->
+        <div id="gachaAnimationOverlay" class="gacha-animation-overlay" hidden>
+            <div class="gacha-animation-container">
+                <video id="gachaAnimationVideo" src="./videos/gachaAnimation.mp4" preload="auto" playsinline muted>
+                </video>
+            </div>
+        </div>
+
+        <!-- ガチャ排出率ポップアップ -->
+        <div id="gachaRateOverlay" class="gacha-rate-overlay" hidden>
+
+            <div class="gacha-rate-modal">
+
+                <h2>ガチャ排出率</h2>
+
+                <!-- 排出率一覧 -->
+                <div id="gachaRateList" class="gacha-rate-list">
+
+                    <!-- JavaScriptで排出率を生成 -->
+
+                </div>
+
+                <p class="gacha-rate-description">
+                    ※ 所持済みのキャラクターが排出された場合は、
+                    同じレアリティの強化石に変換されます。
+                </p>
+
+                <button id="gachaRateCloseBtn" type="button">
+                    閉じる
+                </button>
+
+            </div>
 
         </div>
+
     </section>
 
     <!-- =====================
@@ -451,10 +713,6 @@
 
             <div class="stage-title-header">
                 <h2>ステージ選択</h2>
-
-                <button id="autoSettingBtn" class="auto-setting-btn" type="button">
-                    ⚙ オート設定
-                </button>
             </div>
 
             <p class="menu-description">挑戦するステージを選ぼう！</p>

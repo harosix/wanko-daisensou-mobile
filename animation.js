@@ -358,6 +358,7 @@ function arrowRainAnimation(attacker, characterLayer, gameSpeed, enemyX, playerX
     animation.playbackRate = gameSpeed;
 
     animation.onfinish = () => {
+        if (!arrowRainElement.isConnected) return;
         arrowRainElement.remove();
 
         // 複数の矢を生成
@@ -395,7 +396,6 @@ function arrowRainAnimation(attacker, characterLayer, gameSpeed, enemyX, playerX
             );
 
             fallAnimation.onfinish = () => {
-                if (!arrowRainElement.isConnected) return;
                 fallArrowElement.remove();
             }
 

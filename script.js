@@ -1,22 +1,17 @@
-// トップ
 /* ========================================
-   ① 外部データの読み込み
+   01. 外部データの読み込み
 ======================================== */
-
 import { characterVariation } from './charactersData.js';
 import { enemyVariation } from './enemyData.js';
 import { stageVariation } from './stageData.js';
 import { PossessionCharacter } from './ownedCharacters.js';
 
 // /////////キャラのアニメーション/////////
-// アニメーション読み込み
 // プレイヤー・エネミー共通
 import { lostCharacterAnimation, shockWaveAnimation, impactAnimation, projectileAnimation, diveAttackAnimation } from './animation.js';
 // プレイヤーのみ
 import { musicNoteAnimation, arrowRainAnimation } from './animation.js';
 // エネミーのみ
-
-// //////////////////////////////////////
 
 // /////////キャラの特性/////////
 // プレイヤー・エネミー共通
@@ -25,130 +20,129 @@ import { damageReduction, stopAttack, slowAttack, areaAttack, knockBack } from '
 import { goldUp } from './traits.js';
 
 // /////////スマホ対応/////////
-import { setupOrientationResize, setupIOSVolume } from './mobileSupport.js';
+import { getMobileBattleArea, setupOrientationResize, setupIOSVolume } from './mobileSupport.js';
 // エネミーのみ
-// import{} from './traits.js';
-
-// //////////////////////////////////////
+// import {} from './traits.js';
 
 // ステージデータを配列に変換
 const stages = Object.values(stageVariation);
 
 /* ========================================
-   起動画面
+   02. 起動画面
 ======================================== */
 // 起動画面
 const bootScreen = document.getElementById('bootScreen');
-
 // 起動ボタン
 const bootBtn = document.getElementById('bootBtn');
 
 /* ========================================
-   ② タイトル画面
+   03. タイトル画面
 ======================================== */
 // 画面
 const titleScreen = document.getElementById('titleScreen');
-
 // ボタン
 const startBtn = document.getElementById('startBtn');
-
 // セーブデータ削除ボタン
 const deleteSaveBtn = document.getElementById('deleteSaveBtn');
 
 /* ========================================
-   ③ ホーム画面
+   04. ホーム画面
 ======================================== */
 // 画面
 const homeScreen = document.getElementById('homeScreen');
-
 // ゴールド・チケット
 const homeCoins = document.getElementById('homeCoins');
 const homeTickets = document.getElementById('homeTickets');
-
 // メニューボタン
 const homeStageBtn = document.getElementById('homeStageBtn');
 const homePartyBtn = document.getElementById('homePartyBtn');
 const homeTrainingBtn = document.getElementById('homeTrainingBtn');
 const homeGachaBtn = document.getElementById('homeGachaBtn');
-
+// 今後追加するメニュー
+const homeCastleBtn = document.getElementById('homeCastleBtn');
+const homeShopBtn = document.getElementById('homeShopBtn');
+const homeBookBtn = document.getElementById('homeBookBtn');
+// 設定ボタン
+const homeSettingBtn = document.getElementById('homeSettingBtn');
 // 戻るボタン
 const homeBackBtn = document.getElementById('homeBackBtn');
 
 /* ========================================
-   ④ キャラクター編成画面
+   05. 冒険モード選択画面
+======================================== */
+// 画面
+const adventureScreen = document.getElementById('adventureScreen');
+// 冒険モード選択ボタン
+const adventureFirstBtn = document.getElementById('adventureFirstBtn');
+const adventureSecondBtn = document.getElementById('adventureSecondBtn');
+const adventureDungeonBtn = document.getElementById('adventureDungeonBtn');
+const adventureDefenseBtn = document.getElementById('adventureDefenseBtn');
+// 戻るボタン
+const adventureBackBtn = document.getElementById('adventureBackBtn');
+
+/* ========================================
+   06. キャラクター編成画面
 ======================================== */
 // 画面
 const partyScreen = document.getElementById('partyScreen');
-
 // 編成枠
 const partySlots = document.getElementById('partySlots');
 const partySlotBtns = document.querySelectorAll('.party-slot');
-
 // 編成数
 const partyCount = document.getElementById('partyCount');
-
 // 所持キャラクター一覧
 const ownedCharacterList = document.getElementById('ownedCharacterList');
 const ownedCount = document.getElementById('ownedCount');
-
 // メッセージ
 const partyMessage = document.getElementById('partyMessage');
-
 // ボタン
 const partySaveBtn = document.getElementById('partySaveBtn');
 const partyBackBtn = document.getElementById('partyBackBtn');
+// ソートボタン
+const partySortBtn = document.getElementById('partySortBtn');
 
 /* ========================================
-   ⑤ キャラクター育成画面
+   07. キャラクター育成画面
 ======================================== */
 // 画面
 const trainingScreen = document.getElementById('trainingScreen');
-
 // 所持ゴールド
 const trainingCoins = document.getElementById('trainingCoins');
-
 // 所持素材
 const trainingMaterialN = document.getElementById('trainingMaterialN');
 const trainingMaterialR = document.getElementById('trainingMaterialR');
 const trainingMaterialSR = document.getElementById('trainingMaterialSR');
 const trainingMaterialSSR = document.getElementById('trainingMaterialSSR');
-
 // 所持キャラクター一覧
 const trainingCharacterList = document.getElementById('trainingCharacterList');
-
 // メッセージ
 const trainingMessage = document.getElementById('trainingMessage');
-
 // 戻るボタン
 const trainingBackBtn = document.getElementById('trainingBackBtn');
+// ソートボタン
+const trainingSortBtn = document.getElementById('trainingSortBtn');
 
 /* ========================================
-   ⑥ キャラクター育成：詳細ポップアップ
+   08. キャラクター育成：詳細ポップアップ
 ======================================== */
 // ポップアップ
 const trainingOverlay = document.getElementById('trainingOverlay');
-
 // 所持ゴールド
 const trainingModalCoins = document.getElementById('trainingModalCoins');
-
 // 所持素材
 const popupMaterialN = document.getElementById('popupMaterialN');
 const popupMaterialR = document.getElementById('popupMaterialR');
 const popupMaterialSR = document.getElementById('popupMaterialSR');
 const popupMaterialSSR = document.getElementById('popupMaterialSSR');
-
 // 閉じるボタン
 const trainingCloseBtn = document.getElementById('trainingCloseBtn');
-
 // キャラクター情報
 const trainingCharacterImage = document.getElementById('trainingCharacterImage');
 const trainingCharacterName = document.getElementById('trainingCharacterName');
 const trainingCharacterLevel = document.getElementById('trainingCharacterLevel');
-
 // 基本ステータス
 const trainingHp = document.getElementById('trainingHp');
 const trainingAtk = document.getElementById('trainingAtk');
-
 // その他ステータス
 const trainingAtkFast = document.getElementById('trainingAtkFast');
 const trainingRange = document.getElementById('trainingRange');
@@ -156,182 +150,188 @@ const trainingFast = document.getElementById('trainingFast');
 const trainingUnitCost = document.getElementById('trainingUnitCost');
 const trainingType = document.getElementById('trainingType');
 const trainingTrait = document.getElementById('trainingTrait');
-
 // レベルアップ
 const trainingCost = document.getElementById('trainingCost');
 const trainingPopUpText = document.getElementById('trainingPopUpText');
 const trainingUpgradeBtn = document.getElementById('trainingUpgradeBtn');
-
 // 強化
 const trainingStrengthenCost = document.getElementById('trainingStrengthenCost');
 const trainingStrengthenText = document.getElementById('trainingStrengthenText');
+const trainingStrengthenImage = document.getElementById('trainingStrengthenImage');
 const trainingStrengthenBtn = document.getElementById('trainingStrengthenBtn');
-
 // 進化
 const trainingEvolutionCondition = document.getElementById('trainingEvolutionCondition');
 const trainingEvolutionText = document.getElementById('trainingEvolutionText');
 const trainingEvolutionBtn = document.getElementById('trainingEvolutionBtn');
 
 /* ========================================
-   ⑦ ガチャ画面
+   09. ガチャ画面
 ======================================== */
 // 画面
 const gachaScreen = document.getElementById('gachaScreen');
-
 // 所持チケット
 const gachaTickets = document.getElementById('gachaTickets');
-
 // ガチャボタン
 const gachaSingleBtn = document.getElementById('gachaSingleBtn');
 const gachaTenBtn = document.getElementById('gachaTenBtn');
-
 // メッセージ
 const gachaMessage = document.getElementById('gachaMessage');
-
 // ガチャ結果
 const gachaResultList = document.getElementById('gachaResultList');
-
 // 戻るボタン
 const gachaBackBtn = document.getElementById('gachaBackBtn');
+// 獲得素材の表示エリア
+const gachaMaterialArea = document.getElementById('gachaMaterialArea');
+// 獲得素材カードの一覧
+const gachaMaterialList = document.getElementById('gachaMaterialList');
+// ガチャの排出率ポップアップ
+const gachaRateBtn = document.getElementById('gachaRateBtn');
+const gachaRateOverlay = document.getElementById('gachaRateOverlay');
+const gachaRateList = document.getElementById('gachaRateList');
+const gachaRateCloseBtn = document.getElementById('gachaRateCloseBtn');
+// ガチャの演出用ポップアップ
+const gachaAnimationOverlay = document.getElementById('gachaAnimationOverlay');
+const gachaAnimationVideo = document.getElementById('gachaAnimationVideo');
 
 /* ========================================
-   ⑧ ステージ選択画面
+   10. ステージ選択画面
 ======================================== */
 // 画面
 const stageScreen = document.getElementById('stageScreen');
-
 // ステージ選択ボタン
 const stageBtns = document.querySelectorAll('.stage-btn');
-
 // ページ切り替えボタン
 const prevStagePage = document.getElementById('prevStagePage');
 const nextStagePage = document.getElementById('nextStagePage');
-
 // ページ番号表示
 const stagePageInfo = document.getElementById('stagePageInfo');
-
 // 戻るボタン
 const backTitleBtn = document.getElementById('backTitleBtn');
 
-// オート出撃設定
+/* ========================================
+   11. オート出撃設定ポップアップ
+======================================== */
 // ポップアップを開くボタン
 const autoSettingBtn = document.getElementById('autoSettingBtn');
-
 // ポップアップ全体
 const autoSettingOverlay = document.getElementById('autoSettingOverlay');
-
 // ポップアップを閉じるボタン
 const autoSettingCloseBtn = document.getElementById('autoSettingCloseBtn');
-
 // 編成中のキャラクター表示領域
 const autoCharacterList = document.getElementById('autoCharacterList');
-
 // メッセージ表示
 const autoSettingMessage = document.getElementById('autoSettingMessage');
-
 // 登録ボタン
 const autoSaveBtn = document.getElementById('autoSaveBtn');
-
 // 登録解除ボタン
 const autoClearBtn = document.getElementById('autoClearBtn');
 
 /* ========================================
-   ⑨ 戦闘画面：フィールド・拠点
+   12. 戦闘画面：フィールド・拠点
 ======================================== */
 // 画面・フィールド
 const battleScreen = document.getElementById('battleScreen');
 const battleField = document.getElementById('battleField');
 const characterLayer = document.getElementById('characterLayer');
 const ground = document.querySelector('.ground');
-
 // 味方・敵の拠点
 const playerBase = document.getElementById('playerBase');
 const enemyBase = document.getElementById('enemyBase');
-
 // 拠点HP表示
 const playerBaseHp = document.getElementById('playerBaseHp');
 const enemyBaseHp = document.getElementById('enemyBaseHp');
 const enemyBaseMaxHp = document.getElementById('enemyBaseMaxHp');
-
 // 所持金表示
 const money = document.getElementById('money');
 const maxMoney = document.getElementById('maxMoney');
-
 // 戦闘メッセージ
 const gameMessage = document.getElementById('gameMessage');
 
 /* ========================================
-   ⑩ 戦闘画面：操作ボタン
+   13. 戦闘画面：操作ボタン
 ======================================== */
 // 砦スキル
 const castleSkillBtn = document.getElementById('castleSkillBtn');
 const castleSkillText = document.getElementById('castleSkillText');
-
 // お金の増加速度UP
 const moneyUpgradeBtn = document.getElementById('moneyUpgradeBtn');
 const upgradeCost = document.getElementById('upgradeCost');
-
 // キャラクター出撃ボタン
 const spawnDogBtn = document.getElementById('spawnDogBtn');
 const spawnUnit2Btn = document.getElementById('spawnUnit2Btn');
 const spawnUnit3Btn = document.getElementById('spawnUnit3Btn');
 const spawnUnit4Btn = document.getElementById('spawnUnit4Btn');
 const spawnUnit5Btn = document.getElementById('spawnUnit5Btn');
-
 // 倍速切り替え
 const gameSpeedBtn = document.getElementById('gameSpeedBtn');
-
 // AUTO出撃切り替えボタン
 const autoBtn = document.getElementById('autoBtn');
-
 // リタイアボタン
 const restartBtn = document.getElementById('restartBtn');
 
+// ========================================
+// 設定ポップアップ
+// ========================================
+// ポップアップ
+const homeSettingOverlay = document.getElementById('homeSettingOverlay');
+const homeSettingCloseBtn = document.getElementById('homeSettingCloseBtn');
+const homeSettingBackBtn = document.getElementById('homeSettingBackBtn');
+
+// BGM設定
+const bgmOnBtn = document.getElementById('bgmOnBtn');
+const bgmOffBtn = document.getElementById('bgmOffBtn');
+
+// BGM音量設定
+// const bgmVolume = document.getElementById('bgmVolume');
+// const bgmVolumeValue = document.getElementById('bgmVolumeValue');
+
 /* ========================================
-   ⑪ 勝敗結果ポップアップ
+   14. 勝敗結果ポップアップ
 ======================================== */
 // ポップアップ本体
 const resultOverlay = document.getElementById('resultOverlay');
-
 // 結果表示
 const resultIcon = document.getElementById('resultIcon');
 const resultTitle = document.getElementById('resultTitle');
 const resultMessage = document.getElementById('resultMessage');
 const resultRewards = document.getElementById('resultRewards');
-
-// ボタン
-const retryBtn = document.getElementById('retryBtn');
-const resultHomeBtn = document.getElementById('resultHomeBtn');
-
 // 初回クリア報酬表示
 const firstClearRewards = document.getElementById('firstClearRewards');
 const firstClearGold = document.getElementById('firstClearGold');
 const firstClearTickets = document.getElementById('firstClearTickets');
+// ボタン
+const retryBtn = document.getElementById('retryBtn');
+const resultHomeBtn = document.getElementById('resultHomeBtn');
+
 /* ========================================
-   ⑫ 機能解放ポップアップ関連
+   15. 機能解放ポップアップ
 ======================================== */
-// 機能解放ポップアップの要素取得
+// ポップアップ本体
 const unlockOverlay = document.getElementById('unlockOverlay');
+// 解放内容の表示
 const unlockIcon = document.getElementById('unlockIcon');
 const unlockTitle = document.getElementById('unlockTitle');
 const unlockMessage = document.getElementById('unlockMessage');
+// 閉じるボタン
 const unlockCloseBtn = document.getElementById('unlockCloseBtn');
 
-// ステージクリア時の機能解放のポップアップを書き換える処置
+/* ========================================
+   16. 機能解放ポップアップの処理
+======================================== */
+// ステージクリア時の機能解放のポップアップを書き換える処理
 function unlockFunction(icon, title, message) {
     unlockOverlay.hidden = false;
     unlockIcon.textContent = icon;
     unlockTitle.textContent = title;
     unlockMessage.textContent = message;
 }
-
-// ポップアップのokボタンを押すと通知を閉じる処理
+// ポップアップのOKボタンを押すと通知を閉じる処理
 unlockCloseBtn.addEventListener('click', () => {
     unlockOverlay.hidden = true;
 });
 
 /* ========================================
-   ⑬ BGM関連
+   17. BGM関連
 ======================================== */
 // タイトル画面のBGM
 const titleBgm = new Audio('./bgm/title.mp3');
@@ -345,16 +345,34 @@ homeBgm.loop = true;
 const gachaBgm = new Audio('./bgm/gacha.mp3');
 gachaBgm.volume = 0.3;
 gachaBgm.loop = true;
-
 // バトル画面のBGM
 const battleBgm = new Audio();
 battleBgm.volume = 0.3;
 battleBgm.loop = true;
-
 // リザルト画面のBGM
 const resultBgm = new Audio('./bgm/battle/result/resultBgm.mp3');
 resultBgm.volume = 0.1;
 resultBgm.loop = true;
+// BGMを切り替える処理
+function bgmChange(stopBgm, startBgm) {
+    stopBgm.pause();
+    stopBgm.currentTime = 0;
+    startBgm.play();
+}
+
+// 全BGM
+const bgmList = [titleBgm, homeBgm, gachaBgm, battleBgm, resultBgm];
+// BGMの消音と消音解除
+function bgmMuted(status) {
+    bgmList.forEach((bgm) => {
+        bgm.muted = status;
+    });
+}
+/* ========================================
+   18. SE関連
+======================================== */
+const gachaSe = new Audio('./se/gachaSound.mp3');
+gachaSe.volume = 0.5;
 
 // iPhone・iPadでは audio.volume が効かないので、上と同じ音量になるように調整する（スマホ対応）
 setupIOSVolume([
@@ -363,14 +381,9 @@ setupIOSVolume([
     [gachaBgm, 0.3],
     [battleBgm, 0.3],
     [resultBgm, 0.1],
+    [gachaSe, 0.5],
 ]);
 
-// BGMを停止させる処理
-function bgmChange(stopBgm, startBgm) {
-    stopBgm.pause();
-    stopBgm.currentTime = 0;
-    startBgm.play();
-}
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 // ------------------------------------------------------------
@@ -416,6 +429,20 @@ const playerData = {
         SSR: 0,
     }
 }
+
+// ゲームの設定情報
+const gameSettings = {
+    bgmMuted: false,
+    bgmVolume: 0.3,
+}
+
+// ソート機能用のレアリティオブジェクト
+const rarityOrder = {
+    N: 1,
+    R: 2,
+    SR: 3,
+    SSR: 4,
+};
 
 // 敵の拠点の位置
 let enemyX;
@@ -1349,17 +1376,32 @@ homeBackBtn.addEventListener('click', () => {
 });
 
 //\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-
 // ホームからステージ選択画面へ
 homeStageBtn.addEventListener('click', () => {
     homeScreen.hidden = true;
-    stageScreen.hidden = false;
+    adventureScreen.hidden = false;
 });
+
+// ステージ選択画面からホームへ戻る
+adventureBackBtn.addEventListener('click', () => {
+    adventureScreen.hidden = true;
+    homeScreen.hidden = false;
+});
+
+// ステージ選択画面から前編ボタンへ
+adventureFirstBtn.addEventListener('click', () => {
+    stageScreen.hidden = false;
+    adventureScreen.hidden = true;
+});
+
 // ステージ選択からホームへ戻る
 backTitleBtn.addEventListener('click', () => {
     stageScreen.hidden = true;
-    homeScreen.hidden = false;
+    adventureScreen.hidden = false;
 });
+
+// -----------------------------------
+// オート登録ポップアップ
 // ステージ選択画面からオート登録ポップアップ表示
 autoSettingBtn.addEventListener('click', () => {
     autoCharacterData = autoSaveCharacter;
@@ -1381,7 +1423,6 @@ autoSettingCloseBtn.addEventListener('click', () => {
 });
 
 //\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-
 // ホーム画面から編集画面へ
 homePartyBtn.addEventListener('click', () => {
     partyScreen.hidden = false;
@@ -1395,6 +1436,7 @@ partyBackBtn.addEventListener('click', () => {
     partyMember = [...savedParty];
     homeScreen.hidden = false;
     partyScreen.hidden = true;
+    partyMessage.textContent = '';
 });
 
 //\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
@@ -1471,6 +1513,8 @@ homeGachaBtn.addEventListener('click', () => {
     gachaScreen.hidden = false;
     gachaMessage.textContent = '';
     gachaResultList.innerHTML = '';
+    gachaMaterialList.innerHTML = '';
+    gachaMaterialArea.hidden = true;
     bgmChange(homeBgm, gachaBgm);
 });
 
@@ -1482,8 +1526,21 @@ gachaBackBtn.addEventListener('click', () => {
 });
 
 //\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+// ホーム画面から設定画面のポップアップを表示
+homeSettingBtn.addEventListener('click', () => {
+    homeSettingOverlay.hidden = false;
+});
 
+// 設定画面のポップアップを閉じるボタン
+homeSettingBackBtn.addEventListener('click', () => {
+    homeSettingOverlay.hidden = true;
+});
+
+//\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+// |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 // ゲーム開始時とリスタートの処理
+// |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+// ゲーム開始時の処理
 function startGame() {
     isGame = true;
     resetGame();
@@ -1573,7 +1630,6 @@ function setBattlePosition() {
 
 // ------------------------------------------------------------
 // オート出撃登録ポップアップの処理
-
 // 登録ボタン
 autoSaveBtn.addEventListener('click', () => {
     if (autoCharacterData === null) {
@@ -2235,6 +2291,19 @@ function updateSkillDisplay() {
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 // 画面に変化があった際に、座標を計算しなおす処理
 function resizeBattleScreen() {
+    // スマホ・タブレットのときは、操作ボタンのバーを除いた範囲いっぱいに表示する（スマホ対応）
+    // ※battleScale には実際の表示倍率が入るので、座標の計算は今までどおり正しく行われます
+    const mobileArea = getMobileBattleArea();
+    if (mobileArea) {
+        // 戦闘画面が表示されていないときは計算しない（大きさが0になるため）
+        if (mobileArea.width === 0 || mobileArea.height === 0) return;
+        battleScale = Math.min(mobileArea.width / mobileArea.containerWidth,
+            mobileArea.height / mobileArea.containerHeight, 1);
+        const mobileContainer = document.querySelector('#battleScreen .game-container');
+        mobileContainer.style.transform = `scale(${battleScale})`;
+        return;
+    }
+
     const style = getComputedStyle(battleScreen);
     const paddingLeft = parseFloat(style.paddingLeft);
     const paddingRight = parseFloat(style.paddingRight);
@@ -2259,10 +2328,36 @@ window.addEventListener('resize', () => {
 setupOrientationResize(resizeBattleScreen);
 
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+// キーをソートする処理
+// |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+// ソートの分岐用変数
+let isAscending = true;
+// 編成画面のソートボタンイベント
+partySortBtn.addEventListener('click', () => {
+    isAscending = !isAscending;
+    selectCharacter = null;
+    renderOwnedCharacters();
+});
+
+function sortCharacter() {
+    const playerUseCharacter = Object.keys(PossessionCharacter);
+    playerUseCharacter.sort((a, b) => {
+        const left = rarityOrder[characterVariation[a].rarity];
+        const right = rarityOrder[characterVariation[b].rarity];
+
+        // レア度低い順から高い順
+        if (isAscending === true) {
+            return left - right;
+        } else {
+            return right - left;
+        }
+    });
+    return playerUseCharacter;
+}
+
+// |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 // 編集画面
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-// partySlotBtns[0].disabled = true;
-
 // キャラクターを選択時一時保存する
 let selectCharacter = null;
 
@@ -2299,10 +2394,11 @@ function renderOwnedCharacters() {
     ownedCharacterList.innerHTML = '';
 
     // プレイヤーが所持しているキャラクターをインポート先から取得
-    const playerUseCharacter = Object.keys(PossessionCharacter);
+    const sortResult = sortCharacter();
 
     // 取得したキーからキャラデータを取得
-    playerUseCharacter.forEach((key) => {
+    sortResult.forEach((key) => {
+        if (partyMember.includes(key)) return;
         // キャラ表示用の親要素を生成とクラス付与
         const characterListElement = document.createElement('button');
         characterListElement.type = 'button';
@@ -2374,7 +2470,7 @@ function renderOwnedCharacters() {
         });
     });
     // 現在の所持数の表示
-    ownedCount.textContent = playerUseCharacter.length;
+    ownedCount.textContent = sortResult.length;
 }
 
 // 選択したキャラクターを+ボタンへ登録するイベント処理
@@ -2392,24 +2488,18 @@ partySlotBtns.forEach((slotBtn, partyIndex) => {
         const searchResult = partyMember.includes(selectCharacter);
 
         // 選択中のキャラクターが配列に存在せず、選択しているボタンが空であれば
-        if (selectCharacter !== null && !searchResult && partyMember[partyIndex] === null) {
+        if (selectCharacter !== null && !searchResult) {
             partyMember[partyIndex] = selectCharacter;
             selectCharacter = null;
-            // すでにクラスのついている要素から削除する
-            ownedCharacterList.querySelectorAll('.owned-character-card').forEach((list) => {
-                list.classList.remove('is-selected');
-            });
         } else if (partyMember[partyIndex] !== null && selectCharacter === null) {
             partyMember[partyIndex] = null;
         } else if (selectCharacter !== null && searchResult) {
             partyMessage.textContent = 'すでにキャラクターが編成されています';
-        } else if (selectCharacter !== null && partyMember[partyIndex] !== null) {
-            partyMessage.textContent = 'この枠にはすでにキャラが編成されています';
         } else if (selectCharacter === null) {
             partyMessage.textContent = 'キャラクターを選択してください';
         }
         renderParty();
-
+        renderOwnedCharacters();
     });
 });
 
@@ -2435,12 +2525,19 @@ partySaveBtn.addEventListener('click', () => {
 // 出撃キャラの最新のステータス呼び出し用の変数 ※プレイヤーキャラインスタンスへ渡す
 let selectedKey = null;
 
+// 育成画面の並び替えボタン
+trainingSortBtn.addEventListener('click', () => {
+    isAscending = !isAscending;
+    selectedKey = null;
+    renderTrainingCharacters();
+});
+
 function renderTrainingCharacters() {
     trainingCharacterList.innerHTML = '';
     // 所持キャラクターのキーを取得
-    const characterKeys = Object.keys(PossessionCharacter);
+    const sortResult = sortCharacter();
 
-    characterKeys.forEach((key) => {
+    sortResult.forEach((key) => {
         // キャラクターの描写親要素
         const characterElement = document.createElement('button');
         characterElement.type = 'button';
@@ -2565,7 +2662,7 @@ function updateTrainingStatus(key) {
     const statusUp = calculateStatus(key);
 
     trainingCharacterImage.src = characterVariation[key].image;
-    trainingCharacterName.textContent = characterVariation[key].name;
+    trainingCharacterName.textContent = `${characterVariation[key].name} (${characterVariation[key].rarity})`;
     trainingCharacterLevel.textContent = `${PossessionCharacter[key].level}Lv / +${PossessionCharacter[key].plus}`;
     trainingHp.textContent = statusUp.currentMaxHp;
     trainingAtk.textContent = statusUp.currentAtk;
@@ -2593,12 +2690,45 @@ function updateLevelUpCost(key) {
 function updateStrengthenCost(key) {
     // 強化石の変数
     const characterRarity = characterVariation[key].rarity;
-    trainingStrengthenCost.textContent = `${characterRarity}石 × ${1 + PossessionCharacter[key].plus}個`;
+    trainingStrengthenImage.src = `./images/materials/stone${characterRarity}.webp`;
+    trainingStrengthenCost.textContent = `× ${1 + PossessionCharacter[key].plus}個`;
 }
 
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 // ガチャ機能
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+// ガチャ排出率の表示用関数
+function renderGachaRate() {
+    gachaRateList.innerHTML = '';
+    const currentRarity = rarityLottery();
+
+    currentRarity.forEach((rarity) => {
+        // 要素作成
+        const rarityElement = document.createElement('div');
+        const rarityText = document.createElement('span');
+        const rarityVal = document.createElement('span');
+        // クラス付与
+        rarityElement.classList.add('gacha-rate-row');
+        rarityElement.classList.add(`rarity-${rarity.id}`);
+
+        rarityText.textContent = `${rarity.id}`;
+        rarityVal.textContent = `${rarity.val}%`;
+
+        rarityElement.appendChild(rarityText);
+        rarityElement.appendChild(rarityVal);
+        gachaRateList.appendChild(rarityElement);
+    });
+}
+
+// ガチャ排出率についてをクリックするとポップアップを表示するイベント処理
+gachaRateBtn.addEventListener('click', () => {
+    gachaRateOverlay.hidden = false;
+    renderGachaRate();
+});
+// ガチャ排出率についてのポップアップを閉じる処理
+gachaRateCloseBtn.addEventListener('click', () => {
+    gachaRateOverlay.hidden = true;
+})
 
 // ガチャのデータ
 function rarityLottery() {
@@ -2652,6 +2782,7 @@ function renderGachaCharacter(gachaResultCharacter) {
     const characterName = document.createElement('strong');
     // 付与するクラス
     characterElement.classList.add('gacha-result-card');
+    characterElement.classList.add(`rarity-${gachaResultCharacter[1].rarity}`);
 
     // 子要素へ必要な処理を追加
     characterImage.src = `${gachaResultCharacter[1].image}`;
@@ -2662,46 +2793,158 @@ function renderGachaCharacter(gachaResultCharacter) {
     characterElement.appendChild(characterName);
     gachaResultList.appendChild(characterElement);
 }
+// ガチャで引いた素材を表示する関数
+function renderGachaMaterial(materialResult) {
+    gachaMaterialList.innerHTML = '';
+    // 素材の獲得がなければ
+    if (materialResult.length === 0) {
+        gachaMaterialArea.hidden = true;
+        return;
+    }
+    // 素材の獲得があれば
+    gachaMaterialArea.hidden = false;
 
-// シングルガチャのボタン処理
-gachaSingleBtn.addEventListener('click', () => {
+    materialResult.forEach((material) => {
+        // 子親
+        const materialElement = document.createElement('div');
+        // 子要素
+        const materialImage = document.createElement('img');
+        materialImage.src = `./images/materials/stone${material[0]}.webp`;
+        // const materialImage = document.createElement('span');
+        // materialImage.textContent = '💎';
+        const materialRarity = document.createElement('span');
+        const materialCount = document.createElement('span');
+        // 付与するクラス
+        materialElement.classList.add('gacha-material-card');
+        materialRarity.classList.add('gacha-material-rarity');
+        materialCount.classList.add('gacha-material-count');
+
+        // 追加する内容
+        materialRarity.textContent = `${material[0]}石`;
+        materialCount.textContent = `${material[1]}個`;
+
+        // 子親へ子要素を追加
+        materialElement.appendChild(materialImage);
+        materialElement.appendChild(materialRarity);
+        materialElement.appendChild(materialCount);
+        // 親
+        gachaMaterialList.appendChild(materialElement);
+    });
+}
+
+// ガチャ結果
+function executeGacha(count) {
+    // ガチャ演出中ならストップ
+    if (gachaAnimationOverlay.hidden === false) return;
     // 引く際に一度リザルトリストをリセット
     gachaResultList.textContent = '';
     gachaMessage.textContent = '';
+    gachaMaterialList.innerHTML = '';
+    gachaMaterialArea.hidden = true;
 
     // チケット０枚以下なら処理をストップ
-    if (playerData.tickets <= 0) {
+    if (playerData.tickets < count) {
         gachaMessage.textContent = 'チケットが足りません';
         return;
     }
 
-    playerData.tickets -= 1;
+    playerData.tickets -= count;
     updateGachaDisplay();
 
-    // ガチャの結果を保存する変数
-    const gachaResult = rarityLotteryResult();
-    // 結果の配列の中から一体を選出
-    const gachaRandomIndex = Math.floor(Math.random() * gachaResult.length);
-    // 結果を表示
-    renderGachaCharacter(gachaResult[gachaRandomIndex]);
+    // 被った際の素材の保存変数
+    const acquiredMaterials = {
+        N: 0,
+        R: 0,
+        SR: 0,
+        SSR: 0,
+    };
 
-    // ガチャの結果、すでにそのキャラを所持しているか確認
-    const searchCharacter = Object.keys(PossessionCharacter).includes(gachaResult[gachaRandomIndex][0]);
-
-    // すでにキャラを所持しているか確認する処理
-    if (searchCharacter) {
-        const materialRarity = gachaResult[gachaRandomIndex][1].rarity;
-        playerData.material[materialRarity]++;
-        gachaMessage.textContent = `${materialRarity}石を手に入れました`;
-        updateMaterialDisplay();
-    } else {
-        gachaMessage.textContent = 'ガチャを１回引きました';
-        PossessionCharacter[gachaResult[gachaRandomIndex][0]] = {
-            level: 1,
-            plus: 0,
-        };
+    // ガチャ演出の再生
+    gachaAnimationStart();
+    for (let i = 0; i < count; i++) {
+        // ガチャの結果を保存する変数
+        const gachaResult = rarityLotteryResult();
+        // 結果の配列の中から一体を選出
+        const gachaRandomIndex = Math.floor(Math.random() * gachaResult.length);
+        // ガチャの結果、すでにそのキャラを所持しているか確認
+        const searchCharacter = Object.keys(PossessionCharacter).includes(gachaResult[gachaRandomIndex][0]);
+        // すでにキャラを所持しているか確認する処理
+        if (searchCharacter) {
+            const materialRarity = gachaResult[gachaRandomIndex][1].rarity;
+            playerData.material[materialRarity]++;
+            acquiredMaterials[materialRarity]++;
+        } else {
+            // 結果を表示
+            renderGachaCharacter(gachaResult[gachaRandomIndex]);
+            PossessionCharacter[gachaResult[gachaRandomIndex][0]] = {
+                level: 1,
+                plus: 0,
+            };
+        }
     }
+
+    // 新規獲得キャラがいなければメッセージ表示
+    if (gachaResultList.children.length === 0) {
+        const messageElement = document.createElement('p');
+        messageElement.classList.add('gacha-empty');
+        messageElement.textContent = '新規獲得キャラクターなし';
+        gachaResultList.appendChild(messageElement);
+    }
+
+    // 最終的な素材の入手結果を表示する処理
+    const materialResult = Object.entries(acquiredMaterials).filter((material) => {
+        return material[1] > 0;
+    });
+    renderGachaMaterial(materialResult);
+    updateMaterialDisplay();
+    gachaMessage.textContent = `ガチャを${count}回引きました`;
     saveData();
+}
+
+// シングルガチャのボタン処理
+gachaSingleBtn.addEventListener('click', () => {
+    executeGacha(1);
+});
+
+// 10連ガチャ
+gachaTenBtn.addEventListener('click', () => {
+    executeGacha(10);
+});
+
+
+// ガチャを引いた際の演出
+function gachaAnimationStart() {
+    // ガチャ演出ポップアップの表示
+    gachaAnimationOverlay.hidden = false;
+    // 演出用動画の再生時間をリセット
+    gachaAnimationVideo.currentTime = 0;
+    // Seをの再生時間をリセット
+    gachaSe.currentTime = 0;
+
+    // 再生関連
+    gachaAnimationVideo.play().catch(() => {
+        gachaAnimationEnd();
+    });
+    gachaSe.play().catch(() => {
+        console.warn('ガチャSEの再生に失敗しました');
+    });
+}
+
+/////////// ガチャの演出関連 ///////////
+// ガチャ演出の終了処理
+function gachaAnimationEnd() {
+    gachaAnimationOverlay.hidden = true;
+    gachaAnimationVideo.pause();
+    gachaSe.pause();
+    gachaSe.currentTime = 0;
+}
+// ガチャの演出が終了したらポップアップを閉じ、SEを停止する
+gachaAnimationVideo.addEventListener('ended', () => {
+    gachaAnimationEnd();
+});
+// ガチャ演出の途中でエラーが発生したら
+gachaAnimationVideo.addEventListener('error', () => {
+    gachaAnimationEnd();
 });
 
 // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
@@ -2715,6 +2958,7 @@ function saveData() {
         savedParty,
         currentUnlockedStage,
         autoSaveCharacter,
+        gameSettings,
     }
     localStorage.setItem('playerDates', JSON.stringify(saveData));
 }
@@ -2730,6 +2974,17 @@ function loadData() {
     playerData.gold = recoveryData.playerData.gold;
     playerData.tickets = recoveryData.playerData.tickets;
 
+    // BGMの設定値を復元
+    gameSettings.bgmMuted = recoveryData.gameSettings?.bgmMuted ?? false;
+    // BGMの消音状態を反映
+    bgmMuted(gameSettings.bgmMuted);
+    // BGMの音の設定
+    if (gameSettings.bgmMuted === true) {
+        bgmBtnChange(bgmOnBtn, bgmOffBtn);
+    } else {
+        bgmBtnChange(bgmOffBtn, bgmOnBtn);
+    }
+
     // 所持キャラクターへロード後のデータを代入
     Object.assign(PossessionCharacter, recoveryData.PossessionCharacter);
     Object.assign(playerData.material, recoveryData.playerData.material);
@@ -2742,6 +2997,29 @@ function loadData() {
     currentUnlockedStage = recoveryData.currentUnlockedStage;
 
     autoSaveCharacter = recoveryData.autoSaveCharacter ?? null;
+}
+
+// |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+// ホーム画面の設定ボタンのイベント
+// |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+bgmOnBtn.addEventListener('click', () => {
+    if (gameSettings.bgmMuted === false) return;
+    bgmBtnChange(bgmOffBtn, bgmOnBtn);
+    gameSettings.bgmMuted = false;
+    bgmMuted(gameSettings.bgmMuted);
+    saveData();
+});
+bgmOffBtn.addEventListener('click', () => {
+    if (gameSettings.bgmMuted === true) return;
+    bgmBtnChange(bgmOnBtn, bgmOffBtn);
+    gameSettings.bgmMuted = true;
+    bgmMuted(gameSettings.bgmMuted);
+    saveData();
+});
+// bgmの停止ボタンのクラス切り替え
+function bgmBtnChange(btn1, btn2) {
+    btn1.classList.remove('is-active');
+    btn2.classList.add('is-active');
 }
 
 // 末尾
